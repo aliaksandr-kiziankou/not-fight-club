@@ -7,7 +7,7 @@ export const gameState = {
     },
     currentScreen: 'registration',
     battle: {
-        inProgress: false,
+        inProgress: localStorage.getItem('battle_in_progress') === 'true',
     }
 };
 

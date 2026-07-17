@@ -1,4 +1,5 @@
 import { renderRegistrationPage } from "./pages/registration.js";
+import { renderHomePage } from "./pages/home.js";
 
 export function showScreen(screenId) {
     document.querySelectorAll('.screen').forEach(screen => screen.classList.add('hidden'));

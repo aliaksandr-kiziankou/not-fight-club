@@ -48,6 +48,8 @@ export function renderRegistrationPage() {
                                     </div>
                                 `).join('')}
                             </div>
+                            <span>Зоны атаки: <strong>${character.attackZonesCount}</strong></span>
+                            <span>Зоны защиты: <strong>${character.defenseZonesCount}</strong></span>
                         </div>
                     </div>
                     <button class="modal-btn-choose">Выбрать этого бойца</button>

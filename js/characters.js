@@ -3,7 +3,7 @@ export const CHARACTERS = [
         id: 'hobo',
         name: 'Бомж с пакетом',
         img: 'assets/characters/main/hobo-paket.png',
-        thumbImg: '',
+        thumb: 'assets/characters/thumb/hobo-thumb.png',
         maxHP: 120,
         attackZonesCount: 2,
         defenseZonesCount: 1,
@@ -30,7 +30,7 @@ export const CHARACTERS = [
         id: 'litrovich',
         name: 'Литрович',
         img: 'assets/characters/main/litrovich.png',
-        thumbImg: '',
+        thumb: 'assets/characters/thumb/litrovich-thumb.png',
         maxHP: 160,
         attackZonesCount: 1,
         defenseZonesCount: 2,
@@ -50,7 +50,7 @@ export const CHARACTERS = [
         id: 'mag',
         name: 'Бездомный Заклинатель',
         img: 'assets/characters/main/mag.png',
-        thumbImg: '',
+        thumb: 'assets/characters/thumb/mag-thumb.png',
         maxHP: 110,
         attackZonesCount: 1,
         defenseZonesCount: 3,
@@ -70,11 +70,11 @@ export const CHARACTERS = [
         id: 'drug-dilla',
         name: 'Слепой Аптекарь',
         img: 'assets/characters/main/drug-dilla.png',
-        thumbImg: '',
+        thumb: 'assets/characters/thumb/drug-dilla-thumb.png',
         maxHP: 140,
         attackZonesCount: 1,
         defenseZonesCount: 2,
-        description: '',
+        description: 'Как-то раз перепутал баночки и закапал глаза боярышником. Собственно кроме "бояры" у него никогда ничего и не было, на что он рассчитывал? С тех пор метает склянки во всех, кто попадётся ему на пути. Ну а для тех, кто окажется к нему слишком близко у него всегда припасена банка с серной кислотой.',
 
         arsenal: [
             {
@@ -94,10 +94,10 @@ export const CHARACTERS = [
         ]
     },
     {
-        id: 'tank',
+        id: 'gas-tank',
         name: 'Газовый Гигант',
         img: 'assets/characters/main/tank.png',
-        thumbImg: '',
+        thumb: 'assets/characters/thumb/tank-thumb.png',
         maxHP: 200,
         attackZonesCount: 1,
         defenseZonesCount: 2,
@@ -124,11 +124,11 @@ export const CHARACTERS = [
         id: 'assassin',
         name: 'Борис Бритва',
         img: 'assets/characters/main/assassin.png',
-        thumbImg: '',
+        thumb: 'assets/characters/thumb/assassin-thumb.png',
         maxHP: 140,
         attackZonesCount: 2,
         defenseZonesCount: 1,
-        description: '',
+        description: 'Пожалуй самый кровожадный, суровый и хренпопадёшный персонаж. Орудует жравой бритвой на ура и увиливает от ударов так, короче хрен попадёшь, это же Борис Бритва.',
 
         arsenal: [
             {
