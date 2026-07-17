@@ -1,0 +1,143 @@
+export const CHARACTERS = [
+    {
+        id: 'hobo',
+        name: 'Бомж с пакетом',
+        img: 'assets/characters/main/hobo-paket.png',
+        thumbImg: '',
+        maxHP: 120,
+        attackZonesCount: 2,
+        defenseZonesCount: 1,
+        description: 'У данного персонажа 2 зоны атаки (удар зловонным пакетом и удар ногой в дырявом ботинке). Но только 1 зона для защиты. Всё потому что одна рука занята "смердельным" оружием. Критический урон в виде удара твёрдым содержимым пакета (видимо с этой стороны оказались стеклянные бутылки), так же во время критического удара есть шанс, что пакет прорвется и "Бомж с пакетом" потеряет свой пакет и будет бить только дырявым ботинком.',
+
+        arsenal: [
+            {
+                id: 'bag',
+                name: 'Вонючий пакет',
+                minDistance: 1,
+                maxDistance: 2,
+                damage: 10,
+            },
+            {
+                id: 'shoe',
+                name: 'Дырявый ботинок',
+                minDistance: 1,
+                maxDistance: 1,
+                damage: 20,
+            }
+        ]
+    },
+    {
+        id: 'litrovich',
+        name: 'Литрович',
+        img: 'assets/characters/main/litrovich.png',
+        thumbImg: '',
+        maxHP: 160,
+        attackZonesCount: 1,
+        defenseZonesCount: 2,
+        description: 'Литрович (Петрович на самом деле) просто шёл со смены, чего вы к ниму прикопались? Это вы зря конечно, ему задерживают получку и он очень злой. Дерется бутылкой, которая в любой момент может разбиться и стать "розочкой" с неплохим таким крит дамагом. Опасен только в ближем бою.',
+
+        arsenal: [
+            {
+                id: 'bottle',
+                name: 'Бутылка',
+                minDistance: 1,
+                maxDistance: 1,
+                damage: 15,
+            }
+        ]
+    },
+    {
+        id: 'mag',
+        name: 'Бездомный Заклинатель',
+        img: 'assets/characters/main/mag.png',
+        thumbImg: '',
+        maxHP: 110,
+        attackZonesCount: 1,
+        defenseZonesCount: 3,
+        description: '',
+
+        arsenal: [
+            {
+                id: 'stick',
+                name: 'Посох Бедности',
+                minDistance: 1,
+                maxDistance: 4,
+                damage: 20,
+            }
+        ]
+    },
+    {
+        id: 'drug-dilla',
+        name: 'Слепой Аптекарь',
+        img: 'assets/characters/main/drug-dilla.png',
+        thumbImg: '',
+        maxHP: 140,
+        attackZonesCount: 1,
+        defenseZonesCount: 2,
+        description: '',
+
+        arsenal: [
+            {
+                id: 'bottles',
+                name: 'Фунфырики',
+                minDistance: 1,
+                maxDistance: 4,
+                damage: 15,
+            },
+            {
+                id: '',
+                name: 'Банка с серной кислотой',
+                minDistance: 1,
+                maxDistance: 1,
+                damage: 30,
+            }
+        ]
+    },
+    {
+        id: 'tank',
+        name: 'Газовый Гигант',
+        img: 'assets/characters/main/tank.png',
+        thumbImg: '',
+        maxHP: 200,
+        attackZonesCount: 1,
+        defenseZonesCount: 2,
+        description: '',
+
+        arsenal: [
+            {
+                id: 'fist',
+                name: 'Кулак Бессилия',
+                minDistance: 1,
+                maxDistance: 1,
+                damage: 10,
+            },
+            {
+                id: 'dust',
+                name: 'Отравляющие Газы',
+                minDistance: 1,
+                maxDistance: 1,
+                damage: 5,
+            }
+        ]
+    },
+    {
+        id: 'assassin',
+        name: 'Борис Бритва',
+        img: 'assets/characters/main/assassin.png',
+        thumbImg: '',
+        maxHP: 140,
+        attackZonesCount: 2,
+        defenseZonesCount: 1,
+        description: '',
+
+        arsenal: [
+            {
+                id: 'blade',
+                name: 'Ржавая Бритва',
+                minDistance: 1,
+                maxDistance: 1,
+                damage: 25,
+            }
+        ]
+    },
+];

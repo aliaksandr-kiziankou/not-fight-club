@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Fight Club</title>
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <script src="js/app.js" type="module" defer></script>
+</head>
+<body>
+    <header>
+        <nav class="navigation">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <button class="nav-btn" data-screen="home-screen">Home</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-btn" data-screen="character-screen">Character</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-btn" data-screen="settings-screen">Settings</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div id="app">
+        <div id="registration-screen" class="screen registration">
+           <div class="reg-container">
+                <h1 class="reg-screen__header">Добро пожаловать в Not Fight Club</h1>
+                <h2 class="reg-screen__text">Давайте сделаем из вас not бойца</h2>
+                <div class="reg-screen__forms">    
+                    <form id="registration-form">
+                        <div class="form-container">
+                            <label for="player-name">Ваше имя</label>
+                            <input type="text" id="player-name" placeholder="Например, Вася" required maxlength="12">
+                        </div>
+                    </form>
+                    <p class="reg-screen__class">Выберите свой персонаж</p>
+                    <div id="char-selection-list" class="character-grid"></div>
+                    <button type="submit" form="registration-form" class="btn-submit">Создать персонаж</button>
+                </div>
+            </div>
+        </div>
+        <div id="home-screen" class="screen hidden"></div>
+        <div id="characters-screen" class="screen hidden"></div>
+        <div id="settings-screen" class="screen hidden"></div>
+        <div id="battle-screen" class="screen hidden"></div>
+    </div>
+
+</body>
+</html>
