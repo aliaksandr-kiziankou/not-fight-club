@@ -14,7 +14,7 @@ export function showScreen(screenId) {
             renderHomePage();
             break;
         case 'characters-screen':
-            renderCharactersPage();
+            renderCharacterPage();
             break;
         case 'settings-screen':
             renderSettingsPage();

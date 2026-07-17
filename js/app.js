@@ -24,7 +24,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
                 showScreen('home-screen');
             } else {
-                alert('Без имени нет бойца');
                 inputName.focus();
             };
         });

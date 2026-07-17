@@ -129,9 +129,75 @@ header {
 .btn-submit {
     width: 100px;
     height: 40px;
+    cursor: pointer;
 }
 
 .active {
     box-shadow: 0 0 20px red;
     border: solid 1px rgb(255, 0, 0);
+}
+
+/*---------------------------------Modal Window---------------------------------*/
+
+.overlay {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.511);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-close {
+    font-size: 20px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+
+}
+
+.modal-content {
+    max-width: 1000px;
+    width: 100%;
+    max-height: 720px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    align-items: center;
+    border-radius: 15px;
+    background: white;
+    position: relative;
+    padding: 15px 5px;
+}
+
+.modal-character__details {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-character-img {
+    max-width: 400px;
+}
+
+.modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-btn-choose {
+    padding: 5px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.modal-btn-choose:hover {
+    scale: 1.04;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.564);
 }
