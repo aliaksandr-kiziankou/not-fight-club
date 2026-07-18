@@ -44,7 +44,7 @@ export function renderRegistrationPage() {
                             <div class="weapons-list">
                                 ${character.arsenal.map(weapon => `
                                     <div class="weapon-item">
-                                        ⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>; Дальность действия: <strong>${weapon.maxDistance}</strong>
+                                        ⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>; Дальность: <strong>${weapon.maxDistance}</strong>
                                     </div>
                                 `).join('')}
                             </div>
@@ -52,7 +52,7 @@ export function renderRegistrationPage() {
                             <span>Зоны защиты: <strong>${character.defenseZonesCount}</strong></span>
                         </div>
                     </div>
-                    <button class="modal-btn-choose">Выбрать этого бойца</button>
+                    <button class="modal-btn-choose">Выбрать этого красавца</button>
                 </div>
             `;
 

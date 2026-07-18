@@ -7,11 +7,11 @@ header {
     padding: 15px 20px;
     height: 70px;
 }
-
+/*
 * {
     outline: 1px solid red;
 }
-
+*/
 .navigation {
     width: 100%;
     display: flex;
@@ -211,6 +211,7 @@ header {
     flex-direction: column;
     justify-content: flex-start;
     gap: 10px;
+    padding: 0 15px;
 }
 
 .home-versus-menu {
@@ -250,9 +251,9 @@ header {
 }
 
 .enemy-card{
-    max-width: 300px;
+    max-width: 320px;
     width: 100%;
-    max-height: 300px;
+    max-height: 350px;
     height: 300px;
     display: flex;
     flex-direction: column;
@@ -264,6 +265,17 @@ header {
     border-radius: 15px;
     cursor: pointer;
     transition: all 0.4s ease;
+}
+
+.text {
+    font-size: 14px;
+    text-align: center;
+}
+
+.weapon {
+    background: rgba(200, 116, 116, 0.1);
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(172, 66, 66, 0.1);
 }
 
 .enemy-card img {
@@ -279,3 +291,6 @@ header {
     padding: 10px;
     cursor: pointer;
 }
+
+/*------------------------------------Battle Screen------------------------------------*/
+

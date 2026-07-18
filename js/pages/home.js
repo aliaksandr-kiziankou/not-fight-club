@@ -11,7 +11,7 @@ export function renderHomePage() {
     if (gameState.battle.inProgress) {
         title.textContent = 'ДОДЕРИТЕС!';
         versusMenu.innerHTML = '';
-        fightBtn.textContent = 'Ладно, додерус!';
+        fightBtn.textContent = 'Ладно, додерус';
 
         fightBtn.onclick = () => {
             showScreen('battle-screen')
@@ -40,7 +40,7 @@ function renderVersusMenu(container, player, enemies, gameState, fightBtn) {
         <div class="weapons-list">
             ${player.arsenal.map(weapon => `
                 <div class="weapon-item">
-                    ⚔️ ${weapon.name}: <strong>${weapon.damage}</strong>
+                    <span class="weapon text"> ⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>; Дальность: <strong>${weapon.maxDistance}</strong></span>
                 </div>
             `).join('')}
         </div>
@@ -65,8 +65,8 @@ function renderVersusMenu(container, player, enemies, gameState, fightBtn) {
             <div class="weapons-list">
                 ${enemy.arsenal.map(weapon => `
                     <div class="weapon-item">
-                        ⚔️ ${weapon.name}: <strong>${weapon.damage}</strong>
-                    </div>
+                    <span class="weapon text">⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>; Дальность: <strong>${weapon.maxDistance}</strong></span>
+                </div>
                 `).join('')}
             </div>
             <span>Зоны атаки: <strong>${enemy.attackZonesCount}</strong></span>
