@@ -34,7 +34,7 @@ function renderVersusMenu(container, player, enemies, gameState, fightBtn) {
     const playerSide = document.createElement('div');
     playerSide.className = 'player-side';
     playerSide.innerHTML = `
-        <h2>${player.name} <strong>${gameState.player.name}</strong></h2>
+        <h3>${player.name} ${gameState.player.name}</h3>
         <img src="${player.thumb}" alt="${player.name}">
         <span>❤️ HP: <strong>${player.maxHP}</strong></span>
         <div class="weapons-list">
@@ -59,7 +59,7 @@ function renderVersusMenu(container, player, enemies, gameState, fightBtn) {
         const enemyCard = document.createElement('div');
         enemyCard.className = 'enemy-card';
         enemyCard.innerHTML = `
-            <h2>${enemy.name}</h2>
+            <h3>${enemy.name}</h3>
             <img src="${enemy.thumb}" alt="${enemy.name}">
             <span>❤️ HP: <strong>${enemy.maxHP}</strong></span>
             <div class="weapons-list">
