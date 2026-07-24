@@ -2,6 +2,7 @@ import { renderRegistrationPage } from "./pages/registration.js";
 import { renderHomePage } from "./pages/home.js";
 import { initRound } from "./pages/battle.js";
 import { gameState } from "./state.js";
+import { renderSettingsPage } from './pages/settings.js';
 
 
 export function showScreen(screenId) {

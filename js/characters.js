@@ -62,7 +62,7 @@ export const CHARACTERS = [
                 name: 'Посох Бедности',
                 minDistance: 1,
                 maxDistance: 4,
-                damage: 20,
+                damage: 15,
             }
         ]
     },

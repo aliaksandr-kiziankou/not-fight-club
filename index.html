@@ -14,13 +14,13 @@
         <nav class="navigation">
             <ul class="nav-list">
                 <li class="nav-item">
-                    <button class="nav-btn" data-screen="home-screen">Дамашний</button>
+                    <button class="nav-btn" data-screen="home-screen">Домашний</button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-btn" data-screen="character-screen">Смена героя</button>
                 </li>
                 <li class="nav-item">
-                    <button class="nav-btn" data-screen="settings-screen">Смена имени</button>
+                    <button class="nav-btn" id="settings-btn" data-screen="settings-screen">Смена имени</button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-btn" id="rules-btn">Как играть</button>
@@ -37,7 +37,7 @@
                     <form id="registration-form">
                         <div class="form-container">
                             <label for="player-name">Ваше имя</label>
-                            <input type="text" id="player-name" placeholder="Например, Вася" required maxlength="12">
+                            <input type="text" id="player-name" placeholder="Например, Вася" required maxlength="15">
                         </div>
                     </form>
                     <p class="reg-screen__class">Выберите свой персонаж</p>
@@ -81,7 +81,7 @@
                         <h3>Куда бить?</h3>
                         <div id="battle-attack-zones" class="attack-zones"></div>
                     </div>
-                    <button id="attack-btn" class="attack-btn">АТАКОВАТЬ</button>
+                    <button id="attack-btn" class="attack-btn">РАЗМЕН</button>
                 </div>
             </div>
             <div class="battle-log-block">
@@ -90,7 +90,14 @@
             </div>
         </div>
         <div id="characters-screen" class="screen hidden"></div>
-        <div id="settings-screen" class="screen hidden"></div>
+        <div id="settings-screen" class="screen settings hidden">
+            <h2 class="settings-header">Настройка имени профиля</h2>
+            <div class="for-group">
+                <label for="player-name">Введите новое имя</label>
+                <input type="text" id="player-name-settings" placeholder="Например, не Вася" required maxlength="15">
+            </div>
+            <button id="save-name-btn" class="btn-primary">Сохранить</button>
+        </div>
     </div>
 </body>
 </html>
