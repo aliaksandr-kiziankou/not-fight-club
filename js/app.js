@@ -1,6 +1,6 @@
 import { gameState, saveState } from './state.js';
 import { renderRegistrationPage } from './pages/registration.js';
-import { showScreen } from './ui.js';
+import { showScreen, initRulesBtn } from './ui.js';
 
 window.addEventListener('DOMContentLoaded', () => {
     if (!gameState.player.name) {
@@ -28,4 +28,6 @@ window.addEventListener('DOMContentLoaded', () => {
             };
         });
     };
+
+    initRulesBtn();
 });

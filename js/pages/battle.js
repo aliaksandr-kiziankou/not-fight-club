@@ -1,5 +1,6 @@
 import { CHARACTERS } from "../characters.js";
 import { gameState } from "../state.js";
+import { showScreen } from "../ui.js";
 
 const getPlayerTemplate = () => CHARACTERS.find(character => character.id === gameState.player.characterId);
 const getEnemyTemplate = () => CHARACTERS.find(character => character.id === gameState.battle.enemyId);
@@ -133,7 +134,7 @@ export function processMovementPhase(playerStep) {
         newEnemyPosition = currentPlayerPosition;
 
         if (typeof addLog === 'function') {
-            addLog(`💥 Вы попытались занять одну клетку с противником! Он уступает вам свое место и пятится назад.`);
+            addLog(`💥 Вы попытались занять одну клетку с противником! В результате потасовки вы заняли другие свободные соседние клетки.`);
         };
 
     } else {
@@ -141,8 +142,8 @@ export function processMovementPhase(playerStep) {
         if (typeof addLog === 'function') {
             const movementText = playerStep === 0
             ? 'Вы остались на месте'
-            : `Вы переместились на ${newPlayerPosition} клетку`;
-            addLog(`${movementText}. ${enemy.name} переместился на клетку ${newEnemyPosition}`);
+            : `Вы переместились на клетку ${newPlayerPosition}`;
+            addLog(`${movementText}.`);
         };
     };
 
@@ -176,19 +177,26 @@ function getEnemyNewPosition() {
             const desiredPosition = enemyPosition + stepAway;
             if (desiredPosition >=0 && desiredPosition <=4) {
                 targetPosition = desiredPosition;
+                addLog(`${enemy.name} переместился на клетку ${targetPosition}`);
             } else if (currentDistance === 4) {
                 const stepTowards = (playerPosition > enemyPosition) ? -1 : 1;
                 targetPosition = enemyPosition + stepTowards;
+                addLog(`${enemy.name} переместился на клетку ${targetPosition}`);
             };
         };
     } else {
         if (currentDistance > 1) {
             const stepTowards = (playerPosition > enemyPosition) ? 1 : -1;
             targetPosition = enemyPosition + stepTowards;
+            addLog(`${enemy.name} переместился на клетку ${targetPosition}`);
         };
     };
 
-    if (targetPosition === enemyPosition) return enemyPosition;
+    if (targetPosition === enemyPosition) {
+        addLog(`${enemy.name} остался на своей позиции.`);
+        return enemyPosition;
+    }
+
     return targetPosition;
 };
 
@@ -546,4 +554,11 @@ export function finishBattle(result) {
     `;
 
     document.body.appendChild(endScreen);
+
+    document.getElementById('restart-battle-btn').onclick = () => {
+        endScreen.remove();
+        if (typeof showScreen === 'function') {
+            showScreen('home-screen');
+        };
+    };
 };
