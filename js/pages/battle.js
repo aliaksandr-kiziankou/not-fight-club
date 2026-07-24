@@ -1,0 +1,549 @@
+import { CHARACTERS } from "../characters.js";
+import { gameState } from "../state.js";
+
+const getPlayerTemplate = () => CHARACTERS.find(character => character.id === gameState.player.characterId);
+const getEnemyTemplate = () => CHARACTERS.find(character => character.id === gameState.battle.enemyId);
+
+const BODY_ZONES = [
+    {id: 'head', name: 'Голова'},
+    {id: 'neck', name: 'Шея'},
+    {id: 'torso', name: 'Тулово'},
+    {id: 'belly', name: 'Пузо'},
+    {id: 'legs', name: 'Ноги'},
+];
+
+export function initRound() {
+    const player = getPlayerTemplate();
+    const enemy = getEnemyTemplate();
+
+    if (!player || !enemy) return;
+
+    if (gameState.battle.playerHP <= 0 || gameState.battle.enemyHP <= 0) return;
+
+    const currentDistance = Math.abs(gameState.battle.enemyPosition - gameState.battle.playerPosition);
+    const playerCanAttack = player.arsenal.some(weapon => weapon.maxDistance >= currentDistance);
+    const enemyCanAttack = enemy.arsenal.some(weapon => weapon.maxDistance >= currentDistance);
+
+    if (!playerCanAttack && !enemyCanAttack) {
+        if (typeof addLog === 'function') {
+            addLog(`⏳ Дистанция ${currentDistance}. Никто не достаёт до противника! Фаза атаки пропущена.`);
+        };
+
+        if (typeof switchPhase === 'function') {
+            switchPhase('movement');
+
+            renderMovementBlock();
+            renderAvatars();
+            return;
+        };
+
+        
+    };
+
+    renderBattlePage();
+    switchPhase('combat');
+};
+
+export function renderBattlePage() {
+    if (!gameState.battle.selectedAttackZones) {
+        gameState.battle.selectedAttackZones = {};
+    };
+
+    if (!gameState.battle.selectedDefenseZones) {
+        gameState.battle.selectedDefenseZones = [];
+    };
+
+    renderAvatars();
+    renderMovementBlock();
+    renderDefenseBlock();
+    renderAttackBlock();
+
+    if (typeof switchPhase === 'function') {
+        switchPhase('combat');
+    };
+
+    if (typeof addLog === 'function') {
+        addLog(`Раунд ${gameState.battle.round}`);
+    };
+
+    setupAttackBtn();
+    checkCombatReady();
+};
+
+function setupAttackBtn() {
+    const attackBtn = document.getElementById('attack-btn');
+    if (attackBtn) {
+        attackBtn.onclick = () => {
+            handleAttack();
+
+            if (gameState.battle.playerHP <= 0 || gameState.battle.enemyHP <= 0) {
+                return;
+            };
+
+            if (typeof switchPhase === 'function') {
+                switchPhase('movement');
+            };
+        };
+    };
+};
+
+export function renderMovementBlock() {
+    renderMap();
+
+    const movementControlsContainer = document.getElementById('movement-btns');
+
+    if (!movementControlsContainer) return;
+    movementControlsContainer.innerHTML = '';
+
+    const currentPosition = gameState.battle.playerPosition;
+
+    const options = [
+        {label: 'Назад', step: -1},
+        {label: 'Стоять', step: 0},
+        {label: 'Вперед', step: 1}
+    ];
+
+    options.forEach(option => {
+        const targetPosition = currentPosition + option.step;
+        const movementBtn = document.createElement('button');
+        movementBtn.className = 'movement-btn';
+        movementBtn.textContent = option.label;
+
+        if (targetPosition < 0 || targetPosition > 4) {
+            movementBtn.disabled = true;
+        } else {
+            movementBtn.addEventListener('click', () => {
+                processMovementPhase(option.step);
+            });
+        };
+
+        movementControlsContainer.appendChild(movementBtn);
+    });
+};
+
+export function processMovementPhase(playerStep) {
+    const enemy = getEnemyTemplate();
+    const currentPlayerPosition = gameState.battle.playerPosition;
+    const currentEnemyPosition = gameState.battle.enemyPosition;
+
+    let newPlayerPosition = gameState.battle.playerPosition + playerStep;
+    let newEnemyPosition = getEnemyNewPosition();
+
+    if (newPlayerPosition === newEnemyPosition && playerStep !== 0) {
+        newEnemyPosition = currentPlayerPosition;
+
+        if (typeof addLog === 'function') {
+            addLog(`💥 Вы попытались занять одну клетку с противником! Он уступает вам свое место и пятится назад.`);
+        };
+
+    } else {
+        
+        if (typeof addLog === 'function') {
+            const movementText = playerStep === 0
+            ? 'Вы остались на месте'
+            : `Вы переместились на ${newPlayerPosition} клетку`;
+            addLog(`${movementText}. ${enemy.name} переместился на клетку ${newEnemyPosition}`);
+        };
+    };
+
+    gameState.battle.playerPosition = newPlayerPosition;
+    gameState.battle.enemyPosition = newEnemyPosition;
+
+    gameState.battle.round++;
+    gameState.battle.selectedAttackZones = {};
+    gameState.battle.selectedDefenseZones = [];
+
+    initRound();
+};
+
+function getEnemyNewPosition() {
+    const enemy = getEnemyTemplate();
+
+    if (!enemy) return gameState.battle.enemyPosition;
+
+    const playerPosition = gameState.battle.playerPosition;
+    const enemyPosition = gameState.battle.enemyPosition;
+    const currentDistance = Math.abs(enemyPosition - playerPosition);
+
+    const maxRange = Math.max(...enemy.arsenal.map(weapon => weapon.maxDistance));
+    const isRanged = maxRange >= 3;
+
+    let targetPosition = enemyPosition;
+
+    if (isRanged) {
+        if (currentDistance <= 2) {
+            const stepAway = (playerPosition > enemyPosition) ? -1 : 1;
+            const desiredPosition = enemyPosition + stepAway;
+            if (desiredPosition >=0 && desiredPosition <=4) {
+                targetPosition = desiredPosition;
+            } else if (currentDistance === 4) {
+                const stepTowards = (playerPosition > enemyPosition) ? -1 : 1;
+                targetPosition = enemyPosition + stepTowards;
+            };
+        };
+    } else {
+        if (currentDistance > 1) {
+            const stepTowards = (playerPosition > enemyPosition) ? 1 : -1;
+            targetPosition = enemyPosition + stepTowards;
+        };
+    };
+
+    if (targetPosition === enemyPosition) return enemyPosition;
+    return targetPosition;
+};
+
+function renderAvatars() {
+    const player = getPlayerTemplate();
+    const enemy = getEnemyTemplate();
+
+    if (player) {
+        document.getElementById('player-avatar').innerHTML = `<img src="${player.img}" alt="${player.name}">`;
+    };
+
+    if (enemy) {
+        document.getElementById('enemy-avatar').innerHTML = `<img src="${enemy.img}" alt="${enemy.name}">`;
+    };
+
+    updateHpBars();
+};
+
+function updateHpBars() {
+    const player = getPlayerTemplate();
+    const enemy = getEnemyTemplate();
+
+    if (player) {
+        const playerHpPct = (gameState.battle.playerHP / player.maxHP) * 100;
+        document.getElementById('player-hp-fill').style.width = `${playerHpPct}%`;
+        document.getElementById('player-hp-fill').textContent = `${gameState.battle.playerHP}/${player.maxHP} HP`;
+    };
+
+    if (enemy) {
+        const enemyHpPct = (gameState.battle.enemyHP / enemy.maxHP) * 100;
+        document.getElementById('enemy-hp-fill').style.width = `${enemyHpPct}%`;
+        document.getElementById('enemy-hp-fill').textContent = `${gameState.battle.enemyHP}/${enemy.maxHP} HP`;
+    };
+};
+
+function renderMap() {
+    const player = getPlayerTemplate();
+    const enemy = getEnemyTemplate();
+    const grid = document.getElementById('movement-grid');
+    grid.innerHTML = '';
+
+    for (let i = 0; i < 5; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'grid-cell';
+        cell.dataset.index = i;
+
+        if (player && i === gameState.battle.playerPosition) {
+            cell.innerHTML = `<img src="${player.thumb}" alt="${player.name}">`;
+        } else if (enemy && i === gameState.battle.enemyPosition) {
+            cell.innerHTML = `<img src="${enemy.thumb}" alt="${enemy.name}">`;
+        };
+
+        grid.appendChild(cell);
+    };
+};
+
+function renderDefenseBlock() {
+    const player = getPlayerTemplate();
+    const defenseZones = player.defenseZonesCount;
+
+    const defenseBlock = document.getElementById('defense-block-player');
+    defenseBlock.innerHTML = 'Защита';
+    
+    BODY_ZONES.forEach(zone => {
+        const btn = document.createElement('button');
+        btn.className = ('defense-btn');
+        btn.textContent = zone.name;
+        btn.dataset.zone = zone.id
+
+        btn.addEventListener('click' , () => {
+            if (!gameState.battle.selectedDefenseZones) {
+                gameState.battle.selectedDefenseZones = [];
+            };
+
+            const index = gameState.battle.selectedDefenseZones.indexOf(zone.id);
+
+            if (index > -1) {
+                gameState.battle.selectedDefenseZones.splice(index, 1);
+                btn.classList.remove('selected');
+            } else if (gameState.battle.selectedDefenseZones.length < defenseZones) {
+                gameState.battle.selectedDefenseZones.push(zone.id);
+                btn.classList.add('selected');
+            };
+
+            checkCombatReady();
+        });
+
+        defenseBlock.appendChild(btn);
+    });
+};
+
+function renderAttackBlock() {
+    const player = getPlayerTemplate();
+    const weaponsBlock = document.getElementById('battle-player-weapons');
+    const attackZonesBlock = document.getElementById('battle-attack-zones');
+
+    weaponsBlock.innerHTML = '';
+    attackZonesBlock.innerHTML = '';
+
+    if (!player || !player.arsenal) return;
+
+    if (!gameState.battle.selectedAttackZones) {
+        gameState.battle.selectedAttackZones = {};
+    };
+
+    const currentDistance = Math.abs(gameState.battle.enemyPosition - gameState.battle.playerPosition);
+
+    player.arsenal.forEach(weapon => {
+        const isOutOfRange = weapon.maxDistance < currentDistance;
+
+        if (isOutOfRange && gameState.battle.selectedAttackZones[weapon.id]) {
+            delete gameState.battle.selectedAttackZones[weapon.id]
+        };
+        
+        const weaponInfo = document.createElement('div');
+        weaponInfo.className = `weapon-info-item ${isOutOfRange ? 'out-of-range' : ''}`;
+        const rangeStatus = isOutOfRange ? ' ❌' : ' 🎯';
+        weaponInfo.innerHTML = `<span>⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>; Дальность: <strong>${weapon.maxDistance}</strong></span>; ${rangeStatus}`;
+        weaponsBlock.appendChild(weaponInfo);
+
+        const zonesRow = document.createElement('div');
+        zonesRow.className = 'weapon-zones-row';
+
+        BODY_ZONES.forEach(zone => {
+            const btnAttackZone = document.createElement('button');
+            btnAttackZone.className = 'attack-zone-btn';
+            btnAttackZone.textContent = zone.name;
+            btnAttackZone.dataset.weaponId = weapon.id;
+            btnAttackZone.dataset.zoneId = zone.id;
+
+            if (isOutOfRange) {
+                btnAttackZone.disabled = true;
+                btnAttackZone.classList.add('disabled');
+            } else {
+                if (gameState.battle.selectedAttackZones[weapon.id] === zone.id) {
+                    btnAttackZone.classList.add('selected');
+                };
+
+                btnAttackZone.addEventListener('click', () => {
+                    const previousWeaponId = Object.keys(gameState.battle.selectedAttackZones).find(
+                        weaponId => weaponId !== weapon.id && gameState.battle.selectedAttackZones[weaponId] === zone.id
+                    );
+
+                    if (previousWeaponId) {
+                        delete gameState.battle.selectedAttackZones[previousWeaponId];
+                    };
+            
+                    if (gameState.battle.selectedAttackZones[weapon.id] === zone.id) {
+                        delete gameState.battle.selectedAttackZones[weapon.id]
+                    } else {
+                        gameState.battle.selectedAttackZones[weapon.id] = zone.id;
+                    };
+
+                    renderAttackBlock();
+                    checkCombatReady();
+                });
+            };
+
+            zonesRow.appendChild(btnAttackZone);
+        });
+
+        attackZonesBlock.appendChild(zonesRow);
+    });
+};
+
+export function checkCombatReady() {
+    const player = getPlayerTemplate();
+    const attackBtn = document.getElementById('attack-btn');
+
+    if (!attackBtn || !player) return;
+
+    const defenseZonesRequired = player.defenseZonesCount;
+    const isDefenseReady = gameState.battle.selectedDefenseZones.length === defenseZonesRequired;
+
+    const currentDistance = Math.abs(gameState.battle.playerPosition - gameState.battle.enemyPosition);
+    const availableWeapons = player.arsenal.filter(weapon => weapon.maxDistance >= currentDistance);
+    const isAttackReady = availableWeapons.length > 0 ? availableWeapons.every(weapon => gameState.battle.selectedAttackZones[weapon.id]) : true;
+
+    if (isDefenseReady && isAttackReady) {
+        attackBtn.disabled = false;
+        attackBtn.classList.add('active');
+    } else {
+        attackBtn.disabled = true;
+        attackBtn.classList.remove('active');
+    };
+};
+
+function handleAttack() {
+    const player = getPlayerTemplate();
+    const enemy = getEnemyTemplate();
+
+    if (!player || !enemy) return;
+
+    const currentDistance = Math.abs(gameState.battle.playerPosition - gameState.battle.enemyPosition);
+    const botDefenseZones = getRandomZones(BODY_ZONES, enemy.defenseZonesCount);
+
+    const botAttacks = {};
+    const botAvailableWeapons = enemy.arsenal.filter(weapon => weapon.maxDistance >= currentDistance);
+    const botAvailableAttackZones = getRandomZones(BODY_ZONES, botAvailableWeapons.length);
+
+    botAvailableWeapons.forEach((weapon, index) => {
+        const randomZone = BODY_ZONES[Math.floor(Math.random() * BODY_ZONES.length)].id;
+        botAttacks[weapon.id] = botAvailableAttackZones[index];
+    });
+
+    let totalPlayerDamage = 0;
+    const playerAttacks = gameState.battle.selectedAttackZones;
+
+    player.arsenal.forEach(weapon => {
+        const targetZone = playerAttacks[weapon.id];
+
+        if (targetZone && weapon.maxDistance >= currentDistance) {
+            const zoneName = getZoneName(targetZone);
+
+            if (botDefenseZones.includes(targetZone)) {
+                if (typeof addLog === 'function') {
+                    addLog(`🛡️ ${enemy.name} заблокировал ваш удар (${weapon.name}) в зону "${zoneName}"!`);
+                };
+            } else {
+                const isCrit = Math.random() < 0.2;
+                const damage = isCrit ? weapon.damage * 1.5 : weapon.damage;
+                totalPlayerDamage += damage;
+
+                if (typeof addLog === 'function') {
+                    const critText = isCrit ? ' 💥 КРИТИЧЕСКИЙ УДАР!' : '';
+                    addLog(`⚔️ Вы нанесли ${damage} урона (${weapon.name}) в зону "${zoneName}"!${critText}`);
+                };
+            };
+        };
+    });
+
+    let totalBotDamage = 0;
+    const playerDefenseZones = gameState.battle.selectedDefenseZones;
+
+    enemy.arsenal.forEach(weapon => {
+        const targetZone = botAttacks[weapon.id];
+
+        if (targetZone && weapon.maxDistance >= currentDistance) {
+            const zoneName = getZoneName(targetZone);
+
+            if (playerDefenseZones.includes(targetZone)) {
+                if (typeof addLog === 'function') {
+                    addLog(`🛡️ ${player.name} ${gameState.player.name} заблокировал удар (${weapon.name}) в зону "${zoneName}"!`);
+                };
+            } else {
+                const isCrit = Math.random() < 0.2;
+                const damage = isCrit ? weapon.damage * 1.5 : weapon.damage;
+                totalBotDamage += damage;
+
+                if (typeof addLog === 'function') {
+                    const critText = isCrit ? ' 💥 КРИТИЧЕСКИЙ УДАР!' : '';
+                    addLog(`⚔️ ${enemy.name} нанес вам ${damage} урона (${weapon.name}) в зону "${zoneName}"!${critText}`);
+                };
+            };
+        };
+    });
+
+    gameState.battle.enemyHP = Math.max(0, gameState.battle.enemyHP - totalPlayerDamage);
+    gameState.battle.playerHP = Math.max(0, gameState.battle.playerHP - totalBotDamage);
+
+    updateHpBars();
+
+    if (gameState.battle.playerHP <= 0 || gameState.battle.enemyHP <= 0) {
+        let result = 'win';
+
+        if (gameState.battle.playerHP <= 0 && gameState.battle.enemyHP <= 0) {
+            if (typeof addLog === 'function') {
+                addLog(`☠️ Обоюдный нокаут! Оба бойца рухнули на землю... Но вы успели нанести решающий удар первыми!`);
+            }
+            result = 'win';
+        } else if (gameState.battle.enemyHP <= 0) {
+            if (typeof addLog === 'function') {
+                addLog(`🏆 Вы одержали чистую победу!`);
+            };
+            result = 'win';
+        } else {
+            if (typeof addLog === 'function') {
+                addLog(`💀 Вы повержены...`);
+            };
+            result = 'lose';
+        };
+
+        finishBattle(result);
+        return;
+    };
+};
+
+function getRandomZones(zones, count) {
+    const shuffled = [...zones].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, count).map(zones => zones.id);
+};
+
+function getZoneName(zoneId) {
+    return BODY_ZONES.find(zone => zone.id === zoneId)?.name || zoneId;
+};
+
+export function addLog(text) {
+    const logContainer = document.getElementById('battle-log');
+    if (!logContainer) return;
+
+    const logItem = document.createElement('div');
+    logItem.className = 'log-item';
+
+    if (text.includes('💥') || text.includes('КРИТИЧЕСКИЙ')) {
+        logItem.classList.add('log-crit');
+    } else if (text.includes('🛡️')) {
+        logItem.classList.add('log-block');
+    } else if (text.includes('⚔️')) {
+        logItem.classList.add('log-damage');
+    } else if (text.includes('Раунд')) {
+        logItem.classList.add('log-round');
+    }
+
+    logItem.textContent = text;
+    logContainer.appendChild(logItem);
+    logContainer.scrollTop = logContainer.scrollHeight;
+};
+
+export function switchPhase(phase) {
+    gameState.battle.phase = phase;
+
+    const movementBtns = document.getElementById('movement-btns');
+    const attackBtn = document.getElementById('attack-btn');
+
+    if (phase === 'combat') {
+        if (movementBtns) movementBtns.style.display = 'none';
+        if (attackBtn) attackBtn.style.display = 'block';
+    } else if (phase === 'movement') {
+        if (movementBtns) movementBtns.style.display = 'block';
+        if (attackBtn) attackBtn.style.display = 'none';
+    } else if (phase === 'gameover') {
+        if (movementBtns) movementBtns.style.display = 'none';
+        if (attackBtn) attackBtn.style.display = 'none';
+    }
+};
+
+export function finishBattle(result) {
+    switchPhase('gameover');
+
+    const oldEndScreen = document.getElementById('end-screen');
+
+    if (oldEndScreen) oldEndScreen.remove();
+
+    const endScreen = document.createElement('div');
+    endScreen.id = 'end-screen';
+    endScreen.className = 'end-screen';
+
+    const isWin = result === 'win';
+    endScreen.innerHTML = `
+        <div class="end-screen-content ${result}">
+            <h2>${isWin ? '🏆 ПОБЕДА!' : '💀 ПОРАЖЕНИЕ!'}</h2>
+            <p>${isWin ? 'Вы успешно одолели противника!' : 'Ваш герой пал в бою...'}</p>
+            <button id="restart-battle-btn" class="btn-primary">В главное меню</button>
+        </div>
+    `;
+
+    document.body.appendChild(endScreen);
+};

@@ -72,7 +72,7 @@ export const CHARACTERS = [
         img: 'assets/characters/main/drug-dilla.png',
         thumb: 'assets/characters/thumb/drug-dilla-thumb.png',
         maxHP: 140,
-        attackZonesCount: 1,
+        attackZonesCount: 2,
         defenseZonesCount: 2,
         description: 'Как-то раз перепутал баночки и закапал глаза боярышником. Собственно кроме "бояры" у него никогда ничего и не было, на что он рассчитывал? С тех пор метает склянки во всех, кто попадётся ему на пути. Ну а для тех, кто окажется к нему слишком близко у него всегда припасена банка с серной кислотой.',
 
@@ -82,7 +82,7 @@ export const CHARACTERS = [
                 name: 'Фунфырики',
                 minDistance: 1,
                 maxDistance: 4,
-                damage: 15,
+                damage: 10,
             },
             {
                 id: '',
@@ -98,8 +98,8 @@ export const CHARACTERS = [
         name: 'Газовый Гигант',
         img: 'assets/characters/main/tank.png',
         thumb: 'assets/characters/thumb/tank-thumb.png',
-        maxHP: 200,
-        attackZonesCount: 1,
+        maxHP: 180,
+        attackZonesCount: 2,
         defenseZonesCount: 2,
         description: 'Ну тут всё понятно... К сожалению это не планета, хотя по размерам и не скажешь. Огромное скопление удушливого газа, которое будет старться подобраться к вам как можно ближе, ведь при расстоянии 1 его запах наносит противнику 5 единиц урона и спасу от него нет. Так что советую соблюдать дистанцию, как в 2020...',
 
@@ -137,6 +137,13 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 1,
                 damage: 25,
+            },
+            {
+                id: 'fist',
+                name: 'Ржавый Удар',
+                minDistance: 1,
+                maxDistance: 1,
+                damage: 15,
             }
         ]
     },

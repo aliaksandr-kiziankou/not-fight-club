@@ -1,5 +1,8 @@
 import { renderRegistrationPage } from "./pages/registration.js";
 import { renderHomePage } from "./pages/home.js";
+import { initRound } from "./pages/battle.js";
+import { gameState } from "./state.js";
+
 
 export function showScreen(screenId) {
     document.querySelectorAll('.screen').forEach(screen => screen.classList.add('hidden'));
@@ -21,7 +24,12 @@ export function showScreen(screenId) {
             renderSettingsPage();
             break;
         case 'battle-screen':
-            renderBattlePage();
+            initRound();
             break;
     };
 };
+
+export function switchPhase(phase) {
+    gameState.battle.phase = phase;
+    
+}

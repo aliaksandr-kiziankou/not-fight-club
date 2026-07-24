@@ -44,6 +44,14 @@ header {
     display: none;
 }
 
+.selected {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.733);
+}
+
+.right {
+    text-align: right;
+}
+
 /*-----------------------------------Registration Screen-----------------------------------*/
 
 .registration {
@@ -211,7 +219,7 @@ header {
     flex-direction: column;
     justify-content: flex-start;
     gap: 10px;
-    padding: 0 15px;
+    padding: 0 15px 10px 15px;
 }
 
 .home-versus-menu {
@@ -294,3 +302,123 @@ header {
 
 /*------------------------------------Battle Screen------------------------------------*/
 
+.battle {
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.battle-dashboard {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.battle-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.fighter-status-player {
+    display: flex;
+    gap: 5px;
+}
+
+.avatar-block {
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.avatar-block img {
+    width: 150px;
+    border-radius: 10px;
+}
+
+.defense-block {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 17px 0;
+}
+
+.hp-bar-container {
+    display: flex;
+    width: 150px;
+    height: 20px;
+    
+    border: 1px solid #333;
+}
+
+.hp-fill {
+    height: 20px;
+    background: rgba(255, 15, 15, 0.927);
+    color: black;
+}
+
+.fighter-status-enemy {
+    display: flex;
+    gap: 5px;
+}
+
+.battle-action-block {
+    display: flex;
+    gap: 10px;
+}
+
+ .battle-log-block {
+    flex-grow: 1;
+    overflow-y: auto;
+ }
+
+ .movement-grid {
+    display: flex;
+    gap: 10px;
+ }
+
+ .grid-cell {
+    width: 80px;
+    aspect-ratio: 1/1;
+    border: 1px solid black;
+    border-radius: 5px;
+ }
+
+ /*------------------------------------End Screen------------------------------------*/
+
+.end-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.454);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.end-screen-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    background: white;
+    gap: 15px;
+}
+
+.end-screen-content h2 {
+    color: red;
+}
+
+.end-screen-content p {
+    color: brown;
+}

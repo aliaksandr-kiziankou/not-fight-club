@@ -1,4 +1,4 @@
-import { gameState } from '../state.js';
+import { gameState, saveState } from '../state.js';
 import { showScreen } from '../ui.js';
 import { CHARACTERS } from '../characters.js';
 
@@ -11,7 +11,7 @@ export function renderHomePage() {
     if (gameState.battle.inProgress) {
         title.textContent = 'ДОДЕРИТЕС!';
         versusMenu.innerHTML = '';
-        fightBtn.textContent = 'Ладно, додерус';
+        fightBtn.textContent = 'Додерус';
 
         fightBtn.onclick = () => {
             showScreen('battle-screen')
@@ -77,9 +77,20 @@ function renderVersusMenu(container, player, enemies, gameState, fightBtn) {
             enemySide.querySelectorAll('.enemy-card').forEach(card => card.classList.remove('active'));
             enemyCard.classList.add('active');
 
-            gameState.enemy = {
-                characterId: enemy.id,
-                currentHP: enemy.maxHP
+            const playerTemplate = CHARACTERS.find(character => character.id === gameState.player.characterId);
+            gameState.battle = {
+                inProgress: false,
+                enemyId: enemy.id,
+                playerHP: playerTemplate.maxHP,
+                enemyHP: enemy.maxHP,
+                round: 1,
+                phase: 'combat',
+                playerPosition: 0,
+                enemyPosition: 4,
+                selectedDefenseZones: [],
+                selectedAttackZones: {},
+                selectedWeapon: null,
+                selectedMove: null
             };
 
             fightBtn.disabled = false;
@@ -93,16 +104,19 @@ function renderVersusMenu(container, player, enemies, gameState, fightBtn) {
     container.appendChild(enemySide);
 
     fightBtn.onclick = () => {
-        if (!gameState.enemy?.characterId) return;
+        if (!gameState.battle.enemyId) return;
 
         gameState.battle.inProgress = true;
-        localStorage.setItem('battle_in_progress', 'true');
-        localStorage.setItem('current_battle', JSON.stringify({
-            playerChoice: gameState.player.characterId,
-            enemyChoice: gameState.enemy.characterId,
-            status: 'in_progress'
-        }));
 
-        showScreen('battle-screen')
+        const playerTemplate = CHARACTERS.find(character=> character.id === gameState.player.characterId);
+        if (playerTemplate) {
+            gameState.battle.playerHP = playerTemplate.maxHP;
+        };
+
+        localStorage.setItem('battle_state', JSON.stringify(gameState.battle));
+
+        saveState();
+
+        showScreen('battle-screen');
     };
 };
