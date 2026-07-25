@@ -1,4 +1,4 @@
-import { gameState } from "../state.js";
+import { gameState, saveState } from "../state.js";
 import { showScreen } from "../ui.js";
 
 export function renderSettingsPage() {
@@ -13,6 +13,7 @@ export function renderSettingsPage() {
         const newName = nameInput.value.trim();
         if (newName) {
             gameState.player.name = newName;
+            saveState();
             alert(`Имя успешно изменено на: ${newName}`);
 
             if (typeof showScreen === 'function') {

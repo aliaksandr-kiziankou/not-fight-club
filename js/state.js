@@ -7,7 +7,7 @@ export const gameState = {
         wins: parseInt(localStorage.getItem('player_wins')) || 0,
         loses: parseInt(localStorage.getItem('player_loses')) || 0,
     },
-    currentScreen: 'registration',
+    currentScreen: '',
     battle: savedBattle || {
         inProgress: false,
         enemyId: null,

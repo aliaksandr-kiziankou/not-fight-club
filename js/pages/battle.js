@@ -1,5 +1,5 @@
 import { CHARACTERS } from "../characters.js";
-import { gameState } from "../state.js";
+import { gameState, saveState } from "../state.js";
 import { showScreen } from "../ui.js";
 
 const getPlayerTemplate = () => CHARACTERS.find(character => character.id === gameState.player.characterId);
@@ -151,8 +151,9 @@ export function processMovementPhase(playerStep) {
     gameState.battle.enemyPosition = newEnemyPosition;
 
     gameState.battle.round++;
-    gameState.battle.selectedAttackZones = {};
-    gameState.battle.selectedDefenseZones = [];
+    /*gameState.battle.selectedAttackZones = {};
+    gameState.battle.selectedDefenseZones = [];*/
+    saveState();
 
     initRound();
 };
@@ -257,6 +258,12 @@ function renderDefenseBlock() {
     const player = getPlayerTemplate();
     const defenseZones = player.defenseZonesCount;
 
+    if (!player || !defenseZones) return;
+
+    if (!gameState.battle.selectedDefenseZones) {
+        gameState.battle.selectedDefenseZones = [];
+    };
+
     const defenseBlock = document.getElementById('defense-block-player');
     defenseBlock.innerHTML = 'Защита';
     
@@ -264,7 +271,11 @@ function renderDefenseBlock() {
         const btn = document.createElement('button');
         btn.className = ('defense-btn');
         btn.textContent = zone.name;
-        btn.dataset.zone = zone.id
+        btn.dataset.zone = zone.id;
+
+        if (gameState.battle.selectedDefenseZones.includes(zone.id)) {
+            btn.classList.add('selected');
+        };
 
         btn.addEventListener('click' , () => {
             if (!gameState.battle.selectedDefenseZones) {
@@ -531,6 +542,8 @@ export function switchPhase(phase) {
         if (movementBtns) movementBtns.style.display = 'none';
         if (attackBtn) attackBtn.style.display = 'none';
     }
+
+    saveState();
 };
 
 export function finishBattle(result) {
@@ -559,6 +572,8 @@ export function finishBattle(result) {
         endScreen.remove();
         if (typeof showScreen === 'function') {
             showScreen('home-screen');
+            gameState.battle.inProgress = 'false';
+            saveState();
         };
     };
 };

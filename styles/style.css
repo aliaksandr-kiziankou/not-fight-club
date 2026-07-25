@@ -466,3 +466,35 @@ header {
     gap: 15px;
     justify-content: flex-start;
 }
+
+/*--------------------------------------Characters Page--------------------------------------*/
+
+.characters {
+    flex-direction: column;
+    gap: 15px;
+}
+
+.player-stats-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-change-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.character-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}

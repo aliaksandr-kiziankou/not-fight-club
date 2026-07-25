@@ -10,10 +10,25 @@ window.addEventListener('DOMContentLoaded', () => {
         showScreen('home-screen');
     };
 
+    const btnHome = document.getElementById('home-btn');
+    btnHome.onclick = () => {
+        showScreen('home-screen');
+    };
+
+    const btnCharacterSettings = document.getElementById('character-settings-btn');
+    btnCharacterSettings.onclick = () => {
+        showScreen('characters-screen');
+    };
+
     const btnSettings = document.getElementById('settings-btn');
     btnSettings.onclick = () => {
         showScreen('settings-screen');
-        renderSettingsPage();
+    };
+
+    const navigation = document.querySelector('.navigation');
+
+    if (gameState.currentScreen === 'registration-screen') {
+        navigation.classList.add('hidden');
     };
 
     const registrationForm = document.getElementById('registration-form');
@@ -27,12 +42,15 @@ window.addEventListener('DOMContentLoaded', () => {
 
             if (playerName) {
                 gameState.player.name = playerName;
+                gameState.currentScreen = 'home-screen';
                 saveState();
 
                 showScreen('home-screen');
             } else {
                 inputName.focus();
             };
+
+            navigation.classList.remove('hidden');
         });
     };
 

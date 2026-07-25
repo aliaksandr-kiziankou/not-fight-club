@@ -14,10 +14,10 @@
         <nav class="navigation">
             <ul class="nav-list">
                 <li class="nav-item">
-                    <button class="nav-btn" data-screen="home-screen">Домашний</button>
+                    <button class="nav-btn" id="home-btn" data-screen="home-screen">Домашний</button>
                 </li>
                 <li class="nav-item">
-                    <button class="nav-btn" data-screen="character-screen">Смена героя</button>
+                    <button class="nav-btn" id="character-settings-btn" data-screen="character-screen">Смена героя</button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-btn" id="settings-btn" data-screen="settings-screen">Смена имени</button>
@@ -89,7 +89,10 @@
                 <div id="battle-log" class="battle-log-container"></div>
             </div>
         </div>
-        <div id="characters-screen" class="screen hidden"></div>
+        <div id="characters-screen" class="screen characters hidden">
+            <h2>Здесь вы можете сменить персонаж и постмотреть свою сатистику</h2>
+            <div id="character-settings" class="character-container"></div>
+        </div>
         <div id="settings-screen" class="screen settings hidden">
             <h2 class="settings-header">Настройка имени профиля</h2>
             <div class="for-group">

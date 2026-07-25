@@ -1,8 +1,9 @@
 import { renderRegistrationPage } from "./pages/registration.js";
 import { renderHomePage } from "./pages/home.js";
 import { initRound } from "./pages/battle.js";
-import { gameState } from "./state.js";
-import { renderSettingsPage } from './pages/settings.js';
+import { gameState, saveState } from "./state.js";
+import { renderSettingsPage } from "./pages/settings.js";
+import { renderCharacterPage } from "./pages/character.js"
 
 
 export function showScreen(screenId) {
@@ -11,9 +12,21 @@ export function showScreen(screenId) {
     const activeScreen = document.getElementById(screenId);
     if (activeScreen) activeScreen.classList.remove('hidden');
 
+    /*const characterBtn = document.getElementById('character-settings-btn');
+
+    if (characterBtn) {
+        if (screenId === 'battle-screen') {
+            characterBtn.disabled = true;
+        } else {
+            characterBtn.disabled = false;
+        };
+    };*/
+
     switch (screenId) {
         case 'registration-screen':
             renderRegistrationPage();
+            gameState.currentScreen = 'registration-screen';
+            saveState();
             break;
         case 'home-screen':
             renderHomePage();
@@ -46,7 +59,7 @@ export function initRulesBtn() {
             <div class="rules-content">
                 <h2>Правила игры</h2>
                 <div class="rules-body">
-                    <p>1. Раунд делится на две фазы: фазу атаки и фазу защиты.</p>
+                    <p>1. Раунд делится на две фазы: фазу боя и фазу передвижения.</p>
                     <p>2. В фазе боя выбирайте зоны атаки и защиты, наносите сопернику повреждения, и отбиваетесь.</p>
                     <p>3. Учитывайте дистанцию оружия.</p>
                     <p>4. В фазе движения сокращайте или увеличивайте расстояние с соперником.</p>
