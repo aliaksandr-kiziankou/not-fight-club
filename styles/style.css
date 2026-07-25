@@ -303,6 +303,10 @@ header {
 /*------------------------------------Battle Screen------------------------------------*/
 
 .battle {
+    height: calc(100vh - 70px);
+    min-height: unset;
+    padding: 10px;
+    display: flex;
     flex-direction: column;
     overflow: hidden;
 }
@@ -314,7 +318,7 @@ header {
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    border-bottom: 1px solid #333;
+    border-bottom: 3px solid #333;
     padding-bottom: 10px;
 }
 
@@ -370,24 +374,66 @@ header {
     gap: 10px;
 }
 
- .battle-log-block {
+.battle-log-block {
+    max-width: 1280px;
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 0;
+    padding-top: 10px;
+}
+
+.battle-log-container {
+    width: 100%;
     flex-grow: 1;
     overflow-y: auto;
- }
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
 
- .movement-grid {
+.log-round {
+    text-align: center;
+    border-bottom: 1px solid #333;
+    padding: 3px;
+}
+
+.movement-grid {
     display: flex;
     gap: 10px;
- }
+}
 
- .grid-cell {
+.grid-cell {
     width: 80px;
     aspect-ratio: 1/1;
     border: 1px solid black;
     border-radius: 5px;
- }
+}
 
- /*------------------------------------End Screen------------------------------------*/
+.log-item .log-name {
+    color: #3a86ff;
+    font-weight: 600;
+}
+
+.log-item .log-weapon {
+    color: #8338ec;
+    font-weight: 500;
+}
+
+.log-item .log-dmg-num {
+    color: #ff006e;
+    font-weight: bold;
+}
+
+.log-item .log-zone {
+    color: #fb5607;
+    font-weight: 500;
+}
+
+/*------------------------------------End Screen------------------------------------*/
 
 .end-screen {
     position: fixed;
@@ -480,6 +526,19 @@ header {
     justify-content: center;
     align-items: center;
     gap: 10px;
+}
+
+.stats-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.stats-avatar img {
+    max-width: 100px;
+    border: 1px solid #333;
+    border-radius: 50%;
 }
 
 .player-change-list {

@@ -20,7 +20,8 @@ export const gameState = {
         selectedDefenseZones: [],
         selectedAttackZones: {},
         selectedWeapon: null,
-        selectedMove: null
+        selectedMove: null,
+        log: []
     }
 };
 

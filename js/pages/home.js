@@ -90,7 +90,8 @@ function renderVersusMenu(container, player, enemies, gameState, fightBtn) {
                 selectedDefenseZones: [],
                 selectedAttackZones: {},
                 selectedWeapon: null,
-                selectedMove: null
+                selectedMove: null,
+                log: []
             };
 
             fightBtn.disabled = false;

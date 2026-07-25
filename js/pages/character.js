@@ -20,10 +20,13 @@ export function renderCharacterPage() {
 
     statsBlock.innerHTML = `
         <h3>Статистика игрока ${currentCharacter.name} ${gameState.player.name}</h3>
-        <div class="stats-grid">
-            <div class="stat-item">🏆 Побед: <strong>${gameState.player.wins}</strong></div>
-            <div class="stat-item">💀 Поражений: <strong>${gameState.player.loses}</strong></div>
-            <div class="stat-item">📊 Винрейт: <strong>${winRate}%</strong></div>
+        <div class="stats-avatar">
+            <img src="${currentCharacter.thumb}" alt="${currentCharacter.name} ${gameState.player.name}">
+            <div class="stats-grid">
+                <div class="stat-item">🏆 Побед: <strong>${gameState.player.wins}</strong></div>
+                <div class="stat-item">💀 Поражений: <strong>${gameState.player.loses}</strong></div>
+                <div class="stat-item">📊 Винрейт: <strong>${winRate}%</strong></div>
+            </div>
         </div>
         ${isInBattle ? '<p class="battle-warning">⚠️ Идет бой! Выбор персонажей заблокирован до окончания сражения.</p>' : ''}
     `;

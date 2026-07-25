@@ -12,16 +12,6 @@ export function showScreen(screenId) {
     const activeScreen = document.getElementById(screenId);
     if (activeScreen) activeScreen.classList.remove('hidden');
 
-    /*const characterBtn = document.getElementById('character-settings-btn');
-
-    if (characterBtn) {
-        if (screenId === 'battle-screen') {
-            characterBtn.disabled = true;
-        } else {
-            characterBtn.disabled = false;
-        };
-    };*/
-
     switch (screenId) {
         case 'registration-screen':
             renderRegistrationPage();

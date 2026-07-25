@@ -6,8 +6,8 @@ const getPlayerTemplate = () => CHARACTERS.find(character => character.id === ga
 const getEnemyTemplate = () => CHARACTERS.find(character => character.id === gameState.battle.enemyId);
 
 const BODY_ZONES = [
-    {id: 'head', name: 'Голова'},
-    {id: 'neck', name: 'Шея'},
+    {id: 'head', name: 'Кабину'},
+    {id: 'neck', name: 'Шею'},
     {id: 'torso', name: 'Тулово'},
     {id: 'belly', name: 'Пузо'},
     {id: 'legs', name: 'Ноги'},
@@ -18,6 +18,15 @@ export function initRound() {
     const enemy = getEnemyTemplate();
 
     if (!player || !enemy) return;
+
+    const roundMessage = `Раунд ${gameState.battle.round}`;
+    const lastLog = gameState.battle.log ? gameState.battle.log[gameState.battle.log.length - 1] : null;
+
+    if (lastLog !== roundMessage) {
+        addLog(roundMessage);
+    };
+
+    renderLogs();
 
     if (gameState.battle.playerHP <= 0 || gameState.battle.enemyHP <= 0) return;
 
@@ -37,8 +46,6 @@ export function initRound() {
             renderAvatars();
             return;
         };
-
-        
     };
 
     renderBattlePage();
@@ -63,9 +70,9 @@ export function renderBattlePage() {
         switchPhase('combat');
     };
 
-    if (typeof addLog === 'function') {
+    /*if (typeof addLog === 'function') {
         addLog(`Раунд ${gameState.battle.round}`);
-    };
+    };*/
 
     setupAttackBtn();
     checkCombatReady();
@@ -265,7 +272,7 @@ function renderDefenseBlock() {
     };
 
     const defenseBlock = document.getElementById('defense-block-player');
-    defenseBlock.innerHTML = 'Защита';
+    defenseBlock.textContent = 'Защищаем';
     
     BODY_ZONES.forEach(zone => {
         const btn = document.createElement('button');
@@ -401,6 +408,13 @@ function handleAttack() {
 
     if (!player || !enemy) return;
 
+    const fmt = {
+        name: (text) => `<span class="log-name">${text}</span>`,
+        weapon: (text) => `<span class="log-weapon">${text}</span>`,
+        damage: (text) => `<span class="log-dmg-num">${text}</span>`,
+        zone: (text) => `<span class="log-zone">${text}</span>`
+    };
+
     const currentDistance = Math.abs(gameState.battle.playerPosition - gameState.battle.enemyPosition);
     const botDefenseZones = getRandomZones(BODY_ZONES, enemy.defenseZonesCount);
 
@@ -424,7 +438,7 @@ function handleAttack() {
 
             if (botDefenseZones.includes(targetZone)) {
                 if (typeof addLog === 'function') {
-                    addLog(`🛡️ ${enemy.name} заблокировал ваш удар (${weapon.name}) в зону "${zoneName}"!`);
+                    addLog(`🛡️ ${fmt.name(enemy.name)} заблокировал удар от ${fmt.name(player.name + ' ' + gameState.player.name)} оружием ${fmt.weapon(weapon.name)} в ${fmt.zone(zoneName)}.`);
                 };
             } else {
                 const isCrit = Math.random() < 0.2;
@@ -432,8 +446,8 @@ function handleAttack() {
                 totalPlayerDamage += damage;
 
                 if (typeof addLog === 'function') {
-                    const critText = isCrit ? ' 💥 КРИТИЧЕСКИЙ УДАР!' : '';
-                    addLog(`⚔️ Вы нанесли ${damage} урона (${weapon.name}) в зону "${zoneName}"!${critText}`);
+                    const critText = isCrit ? ' совершив 💥 КРИТИЧЕСКИЙ УДАР' : '';
+                    addLog(`⚔️ ${fmt.name(player.name + ' ' + gameState.player.name)} нанес ${fmt.damage(damage)} урона оружием ${fmt.weapon(weapon.name)} в ${fmt.zone(zoneName)}${critText} бойцу ${fmt.name(enemy.name)}!`);
                 };
             };
         };
@@ -450,7 +464,7 @@ function handleAttack() {
 
             if (playerDefenseZones.includes(targetZone)) {
                 if (typeof addLog === 'function') {
-                    addLog(`🛡️ ${player.name} ${gameState.player.name} заблокировал удар (${weapon.name}) в зону "${zoneName}"!`);
+                    addLog(`🛡️ ${fmt.name(player.name + ' ' + gameState.player.name)} заблокировал удар бойца ${fmt.name(enemy.name)} оружием ${fmt.weapon(weapon.name)} в ${fmt.zone(zoneName)}.`);
                 };
             } else {
                 const isCrit = Math.random() < 0.2;
@@ -458,8 +472,8 @@ function handleAttack() {
                 totalBotDamage += damage;
 
                 if (typeof addLog === 'function') {
-                    const critText = isCrit ? ' 💥 КРИТИЧЕСКИЙ УДАР!' : '';
-                    addLog(`⚔️ ${enemy.name} нанес вам ${damage} урона (${weapon.name}) в зону "${zoneName}"!${critText}`);
+                    const critText = isCrit ? ' совершив 💥 КРИТИЧЕСКИЙ УДАР' : '';
+                    addLog(`⚔️ ${fmt.name(enemy.name)} нанес ${fmt.name(player.name + ' ' + gameState.player.name)} ${fmt.damage(damage)} урона оружием ${fmt.weapon(weapon.name)} в ${fmt.zone(zoneName)}!${critText}`);
                 };
             };
         };
@@ -470,24 +484,27 @@ function handleAttack() {
 
     updateHpBars();
 
-    if (gameState.battle.playerHP <= 0 || gameState.battle.enemyHP <= 0) {
-        let result = 'win';
+    const playerDead = gameState.battle.playerHP <= 0;
+    const enemyDead = gameState.battle.enemyHP <= 0;
 
-        if (gameState.battle.playerHP <= 0 && gameState.battle.enemyHP <= 0) {
+    if (playerDead || enemyDead) {
+        let result;
+
+        if (playerDead && enemyDead) {
             if (typeof addLog === 'function') {
                 addLog(`☠️ Обоюдный нокаут! Оба бойца рухнули на землю... Но вы успели нанести решающий удар первыми!`);
             }
             result = 'win';
-        } else if (gameState.battle.enemyHP <= 0) {
+        } else if (playerDead) {
+            if (typeof addLog === 'function') {
+                addLog(`💀 Вы повержены...`);
+            };
+            result = 'loose';
+        } else {
             if (typeof addLog === 'function') {
                 addLog(`🏆 Вы одержали чистую победу!`);
             };
             result = 'win';
-        } else {
-            if (typeof addLog === 'function') {
-                addLog(`💀 Вы повержены...`);
-            };
-            result = 'lose';
         };
 
         finishBattle(result);
@@ -505,25 +522,53 @@ function getZoneName(zoneId) {
 };
 
 export function addLog(text) {
+    if (!text) return;
+
+    if (!gameState.battle.log) {
+        gameState.battle.log = [];
+    };
+
+    gameState.battle.log.push(text);
+    saveState();
+
+    appendLogToDOM(text);
+};
+
+function appendLogToDOM(text) {
     const logContainer = document.getElementById('battle-log');
     if (!logContainer) return;
+
+    if (text === undefined || text === null) return;
+
+    const message = String(text);
 
     const logItem = document.createElement('div');
     logItem.className = 'log-item';
 
-    if (text.includes('💥') || text.includes('КРИТИЧЕСКИЙ')) {
+    if (message.includes('КРИТИЧЕСКИЙ')) {
         logItem.classList.add('log-crit');
-    } else if (text.includes('🛡️')) {
+    } else if (message.includes('заблокировал')) {
         logItem.classList.add('log-block');
-    } else if (text.includes('⚔️')) {
+    } else if (message.includes('нанес вам')) {
         logItem.classList.add('log-damage');
-    } else if (text.includes('Раунд')) {
+    } else if (message.includes('Раунд')) {
         logItem.classList.add('log-round');
     }
 
-    logItem.textContent = text;
+    logItem.innerHTML = message;
     logContainer.appendChild(logItem);
     logContainer.scrollTop = logContainer.scrollHeight;
+};
+
+export function renderLogs() {
+    const logContainer = document.getElementById('battle-log');
+    if (!logContainer) return;
+
+    logContainer.innerHTML = '';
+
+    if (gameState.battle.log && gameState.battle.log.length > 0) {
+        gameState.battle.log.forEach(log => appendLogToDOM(log));
+    };
 };
 
 export function switchPhase(phase) {
@@ -549,6 +594,16 @@ export function switchPhase(phase) {
 export function finishBattle(result) {
     switchPhase('gameover');
 
+    const isWin = result === 'win';
+
+    if (isWin) {
+        gameState.player.wins += 1;
+    } else {
+        gameState.player.loses += 1;
+    };
+
+
+
     const oldEndScreen = document.getElementById('end-screen');
 
     if (oldEndScreen) oldEndScreen.remove();
@@ -557,7 +612,6 @@ export function finishBattle(result) {
     endScreen.id = 'end-screen';
     endScreen.className = 'end-screen';
 
-    const isWin = result === 'win';
     endScreen.innerHTML = `
         <div class="end-screen-content ${result}">
             <h2>${isWin ? '🏆 ПОБЕДА!' : '💀 ПОРАЖЕНИЕ!'}</h2>
@@ -570,10 +624,27 @@ export function finishBattle(result) {
 
     document.getElementById('restart-battle-btn').onclick = () => {
         endScreen.remove();
+
+        gameState.battle = {
+            inProgress: false,
+            enemyId: null,
+            playerHP: 0,
+            enemyHP: 0,
+            round: 1,
+            phase: 'combat',
+            playerPosition: 0,
+            enemyPosition: 4,
+            selectedDefenseZones: [],
+            selectedAttackZones: {},
+            selectedWeapon: null,
+            selectedMove: null,
+            log: []
+        };
+
+        saveState();
+
         if (typeof showScreen === 'function') {
             showScreen('home-screen');
-            gameState.battle.inProgress = 'false';
-            saveState();
         };
     };
 };
