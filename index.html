@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="styles/reset.css">
     <link rel="stylesheet" href="styles/style.css">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-    <script src="js/app.js" type="module" defer></script>
+    <script src="js/app.js" type="module"></script>
 </head>
 <body>
     <header>
@@ -56,9 +56,12 @@
                 <div class="battle-header">
                     <div class="fighter-status-player">
                         <div id="defense-block-player" class="defense-block"></div>
-                        <div id="player-avatar" class="avatar-block"></div>
-                        <div class="hp-bar-container">
-                            <div id="player-hp-fill" class="hp-fill"></div>
+                        <div class="player-block">
+                            <div id="player-avatar" class="avatar-block"></div>
+                            <div class="hp-bar-container">
+                                <div id="player-hp-fill" class="hp-fill"></div>
+                                <span id="player-hp-text" class="hp-text"></span>
+                            </div>
                         </div>
                     </div>
                     <div class="movement-block">
@@ -68,6 +71,7 @@
                     <div class="fighter-status-enemy">
                         <div class="hp-bar-container">
                             <div id="enemy-hp-fill" class="hp-fill right"></div>
+                            <span id="enemy-hp-text" class="hp-text"></span>
                         </div>
                         <div id="enemy-avatar" class="avatar-block"></div>
                     </div>

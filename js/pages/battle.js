@@ -130,6 +130,7 @@ export function renderMovementBlock() {
 };
 
 export function processMovementPhase(playerStep) {
+    const player = getPlayerTemplate();
     const enemy = getEnemyTemplate();
     const currentPlayerPosition = gameState.battle.playerPosition;
     const currentEnemyPosition = gameState.battle.enemyPosition;
@@ -137,19 +138,26 @@ export function processMovementPhase(playerStep) {
     let newPlayerPosition = gameState.battle.playerPosition + playerStep;
     let newEnemyPosition = getEnemyNewPosition();
 
+    const fmt = {
+        name: (text) => `<span class="log-name">${text}</span>`,
+        weapon: (text) => `<span class="log-weapon">${text}</span>`,
+        damage: (text) => `<span class="log-dmg-num">${text}</span>`,
+        zone: (text) => `<span class="log-zone">${text}</span>`
+    };
+
     if (newPlayerPosition === newEnemyPosition && playerStep !== 0) {
         newEnemyPosition = currentPlayerPosition;
 
         if (typeof addLog === 'function') {
-            addLog(`💥 Вы попытались занять одну клетку с противником! В результате потасовки вы заняли другие свободные соседние клетки.`);
+            addLog(`🏃💥 Вы попытались занять одну клетку с противником! В результате потасовки вы заняли другую свободную соседнюю клетку.`);
         };
 
     } else {
         
         if (typeof addLog === 'function') {
             const movementText = playerStep === 0
-            ? 'Вы остались на месте'
-            : `Вы переместились на клетку ${newPlayerPosition}`;
+            ? `🏃${fmt.name(player.name + ' ' + gameState.player.name)} остался на месте`
+            : `🏃 ${fmt.name(player.name + ' ' + gameState.player.name)} переместился на клетку ${newPlayerPosition}`;
             addLog(`${movementText}.`);
         };
     };
@@ -177,6 +185,13 @@ function getEnemyNewPosition() {
     const maxRange = Math.max(...enemy.arsenal.map(weapon => weapon.maxDistance));
     const isRanged = maxRange >= 3;
 
+    const fmt = {
+        name: (text) => `<span class="log-name">${text}</span>`,
+        weapon: (text) => `<span class="log-weapon">${text}</span>`,
+        damage: (text) => `<span class="log-dmg-num">${text}</span>`,
+        zone: (text) => `<span class="log-zone">${text}</span>`
+    };
+
     let targetPosition = enemyPosition;
 
     if (isRanged) {
@@ -185,23 +200,23 @@ function getEnemyNewPosition() {
             const desiredPosition = enemyPosition + stepAway;
             if (desiredPosition >=0 && desiredPosition <=4) {
                 targetPosition = desiredPosition;
-                addLog(`${enemy.name} переместился на клетку ${targetPosition}`);
+                addLog(`🏃 ${fmt.name(enemy.name)} переместился на клетку ${targetPosition}`);
             } else if (currentDistance === 4) {
                 const stepTowards = (playerPosition > enemyPosition) ? -1 : 1;
                 targetPosition = enemyPosition + stepTowards;
-                addLog(`${enemy.name} переместился на клетку ${targetPosition}`);
+                addLog(`🏃 ${fmt.name(enemy.name)} переместился на клетку ${targetPosition}`);
             };
         };
     } else {
         if (currentDistance > 1) {
             const stepTowards = (playerPosition > enemyPosition) ? 1 : -1;
             targetPosition = enemyPosition + stepTowards;
-            addLog(`${enemy.name} переместился на клетку ${targetPosition}`);
+            addLog(`🏃 ${fmt.name(enemy.name)} переместился на клетку ${targetPosition}`);
         };
     };
 
     if (targetPosition === enemyPosition) {
-        addLog(`${enemy.name} остался на своей позиции.`);
+        addLog(`🏃 ${fmt.name(enemy.name)} остался на своей позиции.`);
         return enemyPosition;
     }
 
@@ -230,13 +245,13 @@ function updateHpBars() {
     if (player) {
         const playerHpPct = (gameState.battle.playerHP / player.maxHP) * 100;
         document.getElementById('player-hp-fill').style.width = `${playerHpPct}%`;
-        document.getElementById('player-hp-fill').textContent = `${gameState.battle.playerHP}/${player.maxHP} HP`;
+        document.getElementById('player-hp-text').textContent = `${gameState.battle.playerHP}/${player.maxHP} HP`;
     };
 
     if (enemy) {
         const enemyHpPct = (gameState.battle.enemyHP / enemy.maxHP) * 100;
         document.getElementById('enemy-hp-fill').style.width = `${enemyHpPct}%`;
-        document.getElementById('enemy-hp-fill').textContent = `${gameState.battle.enemyHP}/${enemy.maxHP} HP`;
+        document.getElementById('enemy-hp-text').textContent = `${gameState.battle.enemyHP}/${enemy.maxHP} HP`;
     };
 };
 
@@ -281,7 +296,7 @@ function renderDefenseBlock() {
         btn.dataset.zone = zone.id;
 
         if (gameState.battle.selectedDefenseZones.includes(zone.id)) {
-            btn.classList.add('selected');
+            btn.classList.add('selected-red');
         };
 
         btn.addEventListener('click' , () => {
@@ -293,10 +308,10 @@ function renderDefenseBlock() {
 
             if (index > -1) {
                 gameState.battle.selectedDefenseZones.splice(index, 1);
-                btn.classList.remove('selected');
+                btn.classList.remove('selected-red');
             } else if (gameState.battle.selectedDefenseZones.length < defenseZones) {
                 gameState.battle.selectedDefenseZones.push(zone.id);
-                btn.classList.add('selected');
+                btn.classList.add('selected-red');
             };
 
             checkCombatReady();
@@ -350,7 +365,7 @@ function renderAttackBlock() {
                 btnAttackZone.classList.add('disabled');
             } else {
                 if (gameState.battle.selectedAttackZones[weapon.id] === zone.id) {
-                    btnAttackZone.classList.add('selected');
+                    btnAttackZone.classList.add('selected-red');
                 };
 
                 btnAttackZone.addEventListener('click', () => {
@@ -395,10 +410,10 @@ export function checkCombatReady() {
 
     if (isDefenseReady && isAttackReady) {
         attackBtn.disabled = false;
-        attackBtn.classList.add('active');
+        attackBtn.classList.add('active2');
     } else {
         attackBtn.disabled = true;
-        attackBtn.classList.remove('active');
+        attackBtn.classList.remove('active2');
     };
 };
 
@@ -442,7 +457,7 @@ function handleAttack() {
                 };
             } else {
                 const isCrit = Math.random() < 0.2;
-                const damage = isCrit ? weapon.damage * 1.5 : weapon.damage;
+                const damage = isCrit ? weapon.critDamage : weapon.damage;
                 totalPlayerDamage += damage;
 
                 if (typeof addLog === 'function') {
@@ -468,7 +483,7 @@ function handleAttack() {
                 };
             } else {
                 const isCrit = Math.random() < 0.2;
-                const damage = isCrit ? weapon.damage * 1.5 : weapon.damage;
+                const damage = isCrit ? weapon.critDamage : weapon.damage;
                 totalBotDamage += damage;
 
                 if (typeof addLog === 'function') {

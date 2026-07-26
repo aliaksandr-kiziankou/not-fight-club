@@ -1,5 +1,12 @@
 body {
     font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%),
+        url("../assets/background3.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: aliceblue;
 }
 
 header {
@@ -40,12 +47,22 @@ header {
     justify-content: center;
 }
 
-.hidden {
+.screen.hidden {
+    display: none;
+}
+
+.navigation.hidden {
     display: none;
 }
 
 .selected {
-    box-shadow: 0 0 5px rgba(255, 0, 0, 0.733);
+    box-shadow: inset 0 0 5px rgba(195, 0, 255, 0.678);
+    border: 2px solid rgb(195, 0, 255);
+}
+
+.selected-red {
+    box-shadow: inset 0 0 5px rgba(245, 43, 43, 0.678);
+    border: 2px solid rgb(255, 55, 55);
 }
 
 .right {
@@ -55,10 +72,10 @@ header {
 /*-----------------------------------Registration Screen-----------------------------------*/
 
 .registration {
-    background-image: url("../assets/rsschool.png");
+    background-image: url("../assets/rsschool2.png");
     background-position: right 15px bottom 15px;
     background-repeat: no-repeat;
-    background-size: 100px;
+    background-size: 120px;
 }
 
 .reg-container {
@@ -102,7 +119,8 @@ header {
     justify-content: flex-start;
     gap: 5px;
     border-radius: 15px;
-    border: solid 1px black;
+    border: solid 1px rgba(218, 106, 255, 0.395);
+    background: #00000070;
     transition: all 0.4s ease;
     cursor: pointer;
 }
@@ -141,11 +159,18 @@ header {
     width: 100px;
     height: 40px;
     cursor: pointer;
+    transition: all 0.4s ease;
+    font-size: 14px;
+}
+
+.btn-submit:hover {
+    box-shadow: 0 0 15px whitesmoke;
 }
 
 .active {
-    box-shadow: 0 0 20px red;
-    border: solid 1px rgb(255, 0, 0);
+    box-shadow: 0 0 24px rgb(196, 70, 255);
+    border: solid 1px rgb(222, 88, 255);
+    background: #cf5cf915;
 }
 
 /*---------------------------------Modal Window---------------------------------*/
@@ -156,7 +181,7 @@ header {
     position: fixed;
     top: 0;
     left: 0;
-    background: rgba(0, 0, 0, 0.511);
+    background: rgba(0, 0, 0, 0.648);
     padding: 20px;
     display: flex;
     justify-content: center;
@@ -182,9 +207,10 @@ header {
     justify-items: center;
     align-items: center;
     border-radius: 15px;
-    background: white;
+    background: rgb(211, 209, 209);
     position: relative;
     padding: 15px 5px;
+    color: #333;
 }
 
 .modal-character__details {
@@ -238,6 +264,7 @@ header {
     justify-content: center;
     align-items: center;
     gap: 5px;
+    background: #9a99f537;
 }
 
 .player-side img {
@@ -269,10 +296,11 @@ header {
     align-items: center;
     gap: 5px;
     padding: 10px;
-    border: 1px solid black;
+    border: solid 1px rgba(218, 106, 255, 0.395);
     border-radius: 15px;
     cursor: pointer;
     transition: all 0.4s ease;
+    background: #0c0c0cc9;
 }
 
 .text {
@@ -281,9 +309,10 @@ header {
 }
 
 .weapon {
-    background: rgba(200, 116, 116, 0.1);
+    background: rgba(0, 0, 0, 0.9);
     border-radius: 5px;
     box-shadow: 0 0 5px rgba(172, 66, 66, 0.1);
+    padding: 2px;
 }
 
 .enemy-card img {
@@ -293,11 +322,18 @@ header {
 
 .enemy-card:hover {
     scale: 1.04;
+    box-shadow: 0 0 10px rgb(205, 98, 255);
 }
 
 .home-btn-fight {
     padding: 10px;
     cursor: pointer;
+    transition: all 0.4s ease;
+    font-size: 18px;
+}
+
+.home-btn-fight:hover {
+    box-shadow: 0 0 15px whitesmoke;
 }
 
 /*------------------------------------Battle Screen------------------------------------*/
@@ -309,6 +345,9 @@ header {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    background: rgba(25, 0, 45, 0.281);
+    color: #333;
+    
 }
 
 .battle-dashboard {
@@ -319,7 +358,9 @@ header {
     align-items: center;
     flex-shrink: 0;
     border-bottom: 3px solid #333;
-    padding-bottom: 10px;
+    padding: 10px 5px;
+    background-color: rgba(253, 253, 253, 0.708);
+    border-radius: 15px;
 }
 
 .battle-header {
@@ -333,8 +374,13 @@ header {
     gap: 5px;
 }
 
+.player-block {
+    display: flex;
+    flex-direction: column;
+}
+
 .avatar-block {
-    border: 1px solid #333;
+   
     border-radius: 10px;
 }
 
@@ -350,28 +396,115 @@ header {
     padding: 17px 0;
 }
 
+.defense-btn {
+    cursor: pointer;
+}
+
 .hp-bar-container {
+    position: relative;
     display: flex;
-    width: 150px;
-    height: 20px;
-    
-    border: 1px solid #333;
+    width: 190px;
+    height: 24px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    overflow: hidden;
 }
 
 .hp-fill {
     height: 20px;
     background: rgba(255, 15, 15, 0.927);
     color: black;
+    transition: width 0.3s ease;
+}
+
+.hp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
 }
 
 .fighter-status-enemy {
     display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
     gap: 5px;
 }
 
 .battle-action-block {
     display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 10px;
+    margin-bottom: 10px;
+}
+
+.weapons-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.player-weapons {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.attack-zone-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.attack-zone-btn {
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.attack-zones {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.weapon-zones-row {
+    display: flex;
+    gap: 2px;
+}
+
+.attack-btn {
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    pointer-events: none;
+}
+
+.attack-btn.active2 {
+    
+    border: solid 1px rgb(222, 88, 255);
+    background-color: aliceblue;
+    pointer-events: all;
+}
+
+.attack-btn:hover {
+    box-shadow: inset 0 0 14px rgb(196, 70, 255);
+    scale: 1.1;
 }
 
 .battle-log-block {
@@ -383,7 +516,8 @@ header {
     justify-content: flex-end;
     align-items: center;
     min-height: 0;
-    padding-top: 10px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.676);
 }
 
 .battle-log-container {
@@ -393,6 +527,7 @@ header {
     min-height: 0;
     display: flex;
     flex-direction: column;
+    color: rgb(249, 245, 239);
 }
 
 .log-round {
@@ -406,10 +541,27 @@ header {
     gap: 10px;
 }
 
+.movement-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.movement-btns {
+    display: flex;
+    gap: 3px;
+}
+
+.movement-btn {
+    cursor: pointer;
+}
+
 .grid-cell {
     width: 80px;
     aspect-ratio: 1/1;
-    border: 1px solid black;
+    border: 2px solid #333;
     border-radius: 5px;
 }
 
@@ -419,7 +571,7 @@ header {
 }
 
 .log-item .log-weapon {
-    color: #8338ec;
+    color: #a15eff;
     font-weight: 500;
 }
 
@@ -493,7 +645,7 @@ header {
     border-radius: 10px;
     padding: 20px;
     text-align: center;
-    background: white;
+    background: #333;
     gap: 15px;
 }
 
@@ -511,6 +663,16 @@ header {
     flex-direction: column;
     gap: 15px;
     justify-content: flex-start;
+}
+
+.btn-primary {
+    cursor: pointer;
+    padding: 3px;
+    transition: all 0.4s ease;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.587);
 }
 
 /*--------------------------------------Characters Page--------------------------------------*/

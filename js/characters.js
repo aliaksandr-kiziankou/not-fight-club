@@ -16,6 +16,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 2,
                 damage: 10,
+                critDamage: 18,
             },
             {
                 id: 'shoe',
@@ -23,6 +24,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 1,
                 damage: 20,
+                critDamage: 30,
             }
         ]
     },
@@ -43,6 +45,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 1,
                 damage: 15,
+                critDamage: 30,
             }
         ]
     },
@@ -63,6 +66,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 4,
                 damage: 15,
+                critDamage: 22,
             }
         ]
     },
@@ -83,14 +87,15 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 4,
                 damage: 10,
+                critDamage: 30,
             },
-            {
+            /*{
                 id: '',
                 name: 'Банка с серной кислотой',
                 minDistance: 1,
                 maxDistance: 1,
                 damage: 30,
-            }
+            }*/
         ]
     },
     {
@@ -110,6 +115,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 1,
                 damage: 10,
+                critDamage: 20,
             },
             {
                 id: 'dust',
@@ -117,6 +123,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 1,
                 damage: 5,
+                critDamage: 10,
             }
         ]
     },
@@ -137,6 +144,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 1,
                 damage: 25,
+                critDamage: 35,
             },
             {
                 id: 'fist',
@@ -144,6 +152,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 1,
                 damage: 15,
+                critDamage: 20
             }
         ]
     },
