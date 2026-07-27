@@ -40,7 +40,7 @@ function renderVersusMenu(container, player, enemies, gameState, fightBtn) {
         <div class="weapons-list">
             ${player.arsenal.map(weapon => `
                 <div class="weapon-item">
-                    <span class="weapon text"> ⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>; Дальность: <strong>${weapon.maxDistance}</strong></span>
+                    <span class="weapon text"> ⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>(💥<strong>${weapon.critDamage}</strong>); Дальность: <strong>${weapon.maxDistance}</strong></span>
                 </div>
             `).join('')}
         </div>
@@ -65,7 +65,7 @@ function renderVersusMenu(container, player, enemies, gameState, fightBtn) {
             <div class="weapons-list">
                 ${enemy.arsenal.map(weapon => `
                     <div class="weapon-item">
-                    <span class="weapon text">⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>; Дальность: <strong>${weapon.maxDistance}</strong></span>
+                    <span class="weapon text">⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong> (💥<strong>${weapon.critDamage}</strong>); Дальность: <strong>${weapon.maxDistance}</strong></span>
                 </div>
                 `).join('')}
             </div>

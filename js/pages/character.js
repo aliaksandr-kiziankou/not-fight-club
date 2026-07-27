@@ -19,7 +19,7 @@ export function renderCharacterPage() {
     const currentCharacter = CHARACTERS.find(character => character.id === gameState.player.characterId);
 
     statsBlock.innerHTML = `
-        <h3>Статистика игрока ${currentCharacter.name} ${gameState.player.name}</h3>
+        <h3>Статистика игрока ${gameState.player.name}</h3>
         <div class="stats-avatar">
             <img src="${currentCharacter.thumb}" alt="${currentCharacter.name} ${gameState.player.name}">
             <div class="stats-grid">
@@ -60,7 +60,7 @@ export function renderCharacterPage() {
                 <div class="weapons-list">
                     ${character.arsenal.map(weapon => `
                         <div class="weapon-item">
-                        <span class="weapon text">⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>; Дальность: <strong>${weapon.maxDistance}</strong></span>
+                        <span class="weapon text">⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong> (💥 <strong>${weapon.critDamage}</strong>); Дальность: <strong>${weapon.maxDistance}</strong></span>
                     </div>
                     `).join('')}
                 </div>

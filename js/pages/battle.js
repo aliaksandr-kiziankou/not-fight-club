@@ -139,10 +139,7 @@ export function processMovementPhase(playerStep) {
     let newEnemyPosition = getEnemyNewPosition();
 
     const fmt = {
-        name: (text) => `<span class="log-name">${text}</span>`,
-        weapon: (text) => `<span class="log-weapon">${text}</span>`,
-        damage: (text) => `<span class="log-dmg-num">${text}</span>`,
-        zone: (text) => `<span class="log-zone">${text}</span>`
+        name: (text) => `<span class="log-name">${text}</span>`
     };
 
     if (newPlayerPosition === newEnemyPosition && playerStep !== 0) {
@@ -152,15 +149,21 @@ export function processMovementPhase(playerStep) {
             addLog(`🏃💥 Вы попытались занять одну клетку с противником! В результате потасовки вы заняли другую свободную соседнюю клетку.`);
         };
 
-    } else {
+    } else if (newEnemyPosition === currentPlayerPosition && playerStep === 0) {
+        newEnemyPosition = currentPlayerPosition;
+        newPlayerPosition = currentEnemyPosition;
+
+        /*if (typeof addLog === 'function') {
+            addLog(`🔀 ${fmt.name(enemy.name)} проскочил сквозь вас! Вы поменялись местами.`);
+        };*/
         
-        if (typeof addLog === 'function') {
-            const movementText = playerStep === 0
-            ? `🏃${fmt.name(player.name + ' ' + gameState.player.name)} остался на месте`
-            : `🏃 ${fmt.name(player.name + ' ' + gameState.player.name)} переместился на клетку ${newPlayerPosition}`;
-            addLog(`${movementText}.`);
-        };
+    } else if (typeof addLog === 'function') {
+        const movementText = playerStep === 0
+        ? `🏃${fmt.name(player.name + ' ' + gameState.player.name)} остался на месте`
+        : `🏃 ${fmt.name(player.name + ' ' + gameState.player.name)} переместился на клетку ${newPlayerPosition}`;
+        addLog(`${movementText}.`);
     };
+
 
     gameState.battle.playerPosition = newPlayerPosition;
     gameState.battle.enemyPosition = newEnemyPosition;
@@ -175,43 +178,44 @@ export function processMovementPhase(playerStep) {
 
 function getEnemyNewPosition() {
     const enemy = getEnemyTemplate();
+    const player = getPlayerTemplate();
 
-    if (!enemy) return gameState.battle.enemyPosition;
+    if (!enemy || !player) return gameState.battle.enemyPosition;
 
     const playerPosition = gameState.battle.playerPosition;
     const enemyPosition = gameState.battle.enemyPosition;
     const currentDistance = Math.abs(enemyPosition - playerPosition);
 
-    const maxRange = Math.max(...enemy.arsenal.map(weapon => weapon.maxDistance));
-    const isRanged = maxRange >= 3;
+    const enemyMaxRange = Math.max(...enemy.arsenal.map(weapon => weapon.maxDistance));
+    const playerMaxRange = Math.max(...player.arsenal.map(weapon => weapon.maxDistance));
 
     const fmt = {
-        name: (text) => `<span class="log-name">${text}</span>`,
-        weapon: (text) => `<span class="log-weapon">${text}</span>`,
-        damage: (text) => `<span class="log-dmg-num">${text}</span>`,
-        zone: (text) => `<span class="log-zone">${text}</span>`
+        name: (text) => `<span class="log-name">${text}</span>`
     };
 
     let targetPosition = enemyPosition;
 
-    if (isRanged) {
-        if (currentDistance <= 2) {
-            const stepAway = (playerPosition > enemyPosition) ? -1 : 1;
-            const desiredPosition = enemyPosition + stepAway;
-            if (desiredPosition >=0 && desiredPosition <=4) {
-                targetPosition = desiredPosition;
-                addLog(`🏃 ${fmt.name(enemy.name)} переместился на клетку ${targetPosition}`);
-            } else if (currentDistance === 4) {
-                const stepTowards = (playerPosition > enemyPosition) ? -1 : 1;
-                targetPosition = enemyPosition + stepTowards;
-                addLog(`🏃 ${fmt.name(enemy.name)} переместился на клетку ${targetPosition}`);
-            };
+    const isRangedAdvantage = enemyMaxRange > playerMaxRange;
+    const isInDangerZone = currentDistance <= playerMaxRange;
+
+    if (isRangedAdvantage && isInDangerZone) {
+        const stepAway = (playerPosition > enemyPosition) ? -1 : 1;
+        const desiredPosition = enemyPosition + stepAway;
+
+        if (desiredPosition >=0 && desiredPosition <=4) {
+            targetPosition = desiredPosition;
+            addLog(`🏃 ${fmt.name(enemy.name)} разорвал дистанцию и отступил на клетку ${targetPosition}`);
+        } else if (currentDistance === 1) {
+            const stepThrough = (playerPosition > enemyPosition) ? 1 : -1;
+            targetPosition = enemyPosition + stepThrough;
+            addLog(`🏃 ${fmt.name(enemy.name)} проскочил сквозь вас и занял клетку ${targetPosition}!`);
         };
+
     } else {
-        if (currentDistance > 1) {
+        if (currentDistance > enemyMaxRange) {
             const stepTowards = (playerPosition > enemyPosition) ? 1 : -1;
             targetPosition = enemyPosition + stepTowards;
-            addLog(`🏃 ${fmt.name(enemy.name)} переместился на клетку ${targetPosition}`);
+            addLog(`🏃 ${fmt.name(enemy.name)} сократил дистанцию, переместившись на клетку ${targetPosition}`);
         };
     };
 
@@ -287,7 +291,12 @@ function renderDefenseBlock() {
     };
 
     const defenseBlock = document.getElementById('defense-block-player');
-    defenseBlock.textContent = 'Защищаем';
+
+    if (player.defenseZonesCount === 1) {
+        defenseBlock.innerHTML = `Защищаем <br>1 зону`;
+    } else {
+        defenseBlock.innerHTML = `Защищаем <br>${player.defenseZonesCount} зоны`;
+    }
     
     BODY_ZONES.forEach(zone => {
         const btn = document.createElement('button');
