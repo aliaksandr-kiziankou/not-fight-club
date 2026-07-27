@@ -44,7 +44,7 @@ export function renderRegistrationPage() {
                             <div class="weapons-list">
                                 ${character.arsenal.map(weapon => `
                                     <div class="weapon-item">
-                                        ⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong>; Дальность: <strong>${weapon.maxDistance}</strong>
+                                        ⚔️ ${weapon.name}: урон <strong>${weapon.damage}</strong> (💥крит урон <strong>${weapon.critDamage}</strong>); Дальность: <strong>${weapon.maxDistance}</strong>
                                     </div>
                                 `).join('')}
                             </div>
