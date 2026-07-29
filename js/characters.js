@@ -45,7 +45,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 1,
                 damage: 15,
-                critDamage: 30,
+                critDamage: 35,
             }
         ]
     },
@@ -87,7 +87,7 @@ export const CHARACTERS = [
                 minDistance: 1,
                 maxDistance: 4,
                 damage: 10,
-                critDamage: 30,
+                critDamage: 20,
             },
             /*{
                 id: '',
@@ -120,7 +120,7 @@ export const CHARACTERS = [
             {
                 id: 'dust',
                 name: 'Отравляющие Газы',
-                minDistance: 1,
+                minDistance: 3,
                 maxDistance: 1,
                 damage: 8,
                 critDamage: 14,
@@ -135,7 +135,7 @@ export const CHARACTERS = [
         maxHP: 140,
         attackZonesCount: 2,
         defenseZonesCount: 1,
-        description: 'Пожалуй самый кровожадный, суровый и хренпопадёшный персонаж. Орудует жравой бритвой на ура и увиливает от ударов так, короче хрен попадёшь, это же Борис Бритва.',
+        description: 'Пожалуй самый кровожадный, суровый и хренпопадёшный персонаж. Орудует ржавой бритвой на ура и увиливает от ударов так, что хрен попадёшь, это же Борис Бритва.',
 
         arsenal: [
             {
