@@ -159,7 +159,7 @@ export function processMovementPhase(playerStep) {
         
     } else if (typeof addLog === 'function') {
         const movementText = playerStep === 0
-        ? `🏃${fmt.name(player.name + ' ' + gameState.player.name)} остался на месте`
+        ? `🏃 ${fmt.name(player.name + ' ' + gameState.player.name)} остался на месте`
         : `🏃 ${fmt.name(player.name + ' ' + gameState.player.name)} переместился на клетку ${newPlayerPosition}`;
         addLog(`${movementText}.`);
     };
@@ -467,7 +467,7 @@ function handleAttack() {
                 totalPlayerDamage += damage;
 
                 if (typeof addLog === 'function') {
-                    addLog(`💥 ${fmt.name(player.name + ' ' + gameState.player.name)} совершил КРИТИЧЕСКИЙ УДАР и ПРОБИЛ защиту ${fmt.name(enemy.name)}! Нанесено ${fmt.damage(damage)} урона в ${fmt.zone(zoneName)}!`);
+                    addLog(`⚔️ ${fmt.name(player.name + ' ' + gameState.player.name)} совершил 💥 КРИТИЧЕСКИЙ УДАР и ПРОБИЛ защиту ${fmt.name(enemy.name)}! Нанесено ${fmt.damage(damage)} урона в ${fmt.zone(zoneName)}!`);
                 };
             } else if (isBlocked) {
                 if (typeof addLog === 'function') {
@@ -501,7 +501,7 @@ function handleAttack() {
                 totalPlayerDamage += damage;
 
                 if (typeof addLog === 'function') {
-                    addLog(`💥 ${fmt.name(enemy.name)} совершил КРИТИЧЕСКИЙ УДАР и ПРОБИЛ защиту ${fmt.name(player.name + ' ' + gameState.player.name)}! Нанесено ${fmt.damage(damage)} урона в ${fmt.zone(zoneName)}!`);
+                    addLog(`⚔️ ${fmt.name(enemy.name)} совершил 💥 КРИТИЧЕСКИЙ УДАР и ПРОБИЛ защиту ${fmt.name(player.name + ' ' + gameState.player.name)}! Нанесено ${fmt.damage(damage)} урона в ${fmt.zone(zoneName)}!`);
                 };
             } else if (isBlocked) {
                 if (typeof addLog === 'function') {
