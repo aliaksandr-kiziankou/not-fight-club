@@ -459,13 +459,21 @@ function handleAttack() {
 
         if (targetZone && weapon.maxDistance >= currentDistance) {
             const zoneName = getZoneName(targetZone);
+            const isCrit = Math.random() < 0.2;
+            const isBlocked = botDefenseZones.includes(targetZone);
 
-            if (botDefenseZones.includes(targetZone)) {
+            if (isBlocked && isCrit) {
+                const damage = weapon.critDamage;
+                totalPlayerDamage += damage;
+
+                if (typeof addLog === 'function') {
+                    addLog(`💥 ${fmt.name(player.name + ' ' + gameState.player.name)} совершил КРИТИЧЕСКИЙ УДАР и ПРОБИЛ защиту ${fmt.name(enemy.name)}! Нанесено ${fmt.damage(damage)} урона в ${fmt.zone(zoneName)}!`);
+                };
+            } else if (isBlocked) {
                 if (typeof addLog === 'function') {
                     addLog(`🛡️ ${fmt.name(enemy.name)} заблокировал удар от ${fmt.name(player.name + ' ' + gameState.player.name)} оружием ${fmt.weapon(weapon.name)} в ${fmt.zone(zoneName)}.`);
                 };
             } else {
-                const isCrit = Math.random() < 0.2;
                 const damage = isCrit ? weapon.critDamage : weapon.damage;
                 totalPlayerDamage += damage;
 
@@ -485,13 +493,21 @@ function handleAttack() {
 
         if (targetZone && weapon.maxDistance >= currentDistance) {
             const zoneName = getZoneName(targetZone);
+            const isCrit = Math.random() < 0.2;
+            const isBlocked = playerDefenseZones.includes(targetZone);
 
-            if (playerDefenseZones.includes(targetZone)) {
+            if (isBlocked && isCrit) {
+                const damage = weapon.critDamage;
+                totalPlayerDamage += damage;
+
+                if (typeof addLog === 'function') {
+                    addLog(`💥 ${fmt.name(enemy.name)} совершил КРИТИЧЕСКИЙ УДАР и ПРОБИЛ защиту ${fmt.name(player.name + ' ' + gameState.player.name)}! Нанесено ${fmt.damage(damage)} урона в ${fmt.zone(zoneName)}!`);
+                };
+            } else if (isBlocked) {
                 if (typeof addLog === 'function') {
                     addLog(`🛡️ ${fmt.name(player.name + ' ' + gameState.player.name)} заблокировал удар бойца ${fmt.name(enemy.name)} оружием ${fmt.weapon(weapon.name)} в ${fmt.zone(zoneName)}.`);
                 };
             } else {
-                const isCrit = Math.random() < 0.2;
                 const damage = isCrit ? weapon.critDamage : weapon.damage;
                 totalBotDamage += damage;
 
