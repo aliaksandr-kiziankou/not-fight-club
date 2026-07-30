@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Fight Club</title>
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <script src="js/app.js" type="module"></script>
+</head>
+<body>
+    <header>
+        <nav class="navigation">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <button class="nav-btn" id="home-btn" data-screen="home-screen">Домашний</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-btn" id="character-settings-btn" data-screen="character-screen">Страница героя</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-btn" id="settings-btn" data-screen="settings-screen">Смена имени</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-btn" id="rules-btn">Как играть?</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div id="app">
+        <div id="registration-screen" class="screen registration">
+           <div class="reg-container">
+                <h1 class="reg-screen__header">Добро пожаловать в Not Fight Club</h1>
+                <h2 class="reg-screen__text">Давайте сделаем из вас not бойца</h2>
+                <div class="reg-screen__forms">    
+                    <form id="registration-form">
+                        <div class="form-container">
+                            <label for="player-name">Ваше имя</label>
+                            <input type="text" id="player-name" placeholder="Например, Вася" required maxlength="15">
+                        </div>
+                    </form>
+                    <p class="reg-screen__class">Выберите свой персонаж</p>
+                    <div id="char-selection-list" class="character-grid"></div>
+                    <button type="submit" form="registration-form" class="btn-submit">Создать бойца</button>
+                </div>
+            </div>
+        </div>
+        <div id="home-screen" class="screen home hidden">
+            <h2 class="home-title"></h2>
+            <div id="versus-menu" class="home-versus-menu"></div>
+            <button id="fight-btn" class="home-btn-fight"></button>
+        </div>
+        <div id="battle-screen" class="screen battle hidden">
+            <div class="battle-dashboard">
+                <div class="battle-header">
+                    <div class="fighter-status-player">
+                        <div id="defense-block-player" class="defense-block"></div>
+                        <div class="player-block">
+                            <div id="player-avatar" class="avatar-block"></div>
+                            <div class="hp-bar-container">
+                                <div id="player-hp-fill" class="hp-fill"></div>
+                                <span id="player-hp-text" class="hp-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="movement-block">
+                        <div id="movement-grid" class="movement-grid"></div>
+                        <div id="movement-btns" class="movement-btns"></div>
+                    </div>
+                    <div class="fighter-status-enemy">
+                        <div class="hp-bar-container">
+                            <div id="enemy-hp-fill" class="hp-fill right"></div>
+                            <span id="enemy-hp-text" class="hp-text"></span>
+                        </div>
+                        <div id="enemy-avatar" class="avatar-block"></div>
+                    </div>
+                </div>
+                <div class="battle-action-block">
+                    <div class="weapons-block">
+                        <h3>Оружие</h3>
+                        <div id="battle-player-weapons" class="player-weapons"></div>
+                    </div>
+                    <div class="attack-zone-block">
+                        <h3>Что атакуем?</h3>
+                        <div id="battle-attack-zones" class="attack-zones"></div>
+                    </div>
+                    <button id="attack-btn" class="attack-btn">РАЗМЕН</button>
+                </div>
+                <h2>Лог драки</h2>
+            </div>
+            <div class="battle-log-block">
+                <div id="battle-log" class="battle-log-container"></div>
+            </div>
+        </div>
+        <div id="characters-screen" class="screen characters hidden">
+            <h2>Здесь вы можете сменить персонаж и постмотреть свою сатистику</h2>
+            <div id="character-settings" class="character-container"></div>
+        </div>
+        <div id="settings-screen" class="screen settings hidden">
+            <h2 class="settings-header">Настройка имени профиля</h2>
+            <div class="for-group">
+                <label for="player-name">Введите новое имя</label>
+                <input type="text" id="player-name-settings" placeholder="Например, не Вася" required maxlength="15">
+            </div>
+            <button id="save-name-btn" class="btn-primary">Сохранить</button>
+        </div>
+    </div>
+</body>
+</html>
